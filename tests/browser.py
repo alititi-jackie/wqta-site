@@ -19,6 +19,89 @@ class Handler(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(ROOT/"docs")))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
+# Regression: card backgrounds and foregrounds must never change on hover or
+# keyboard focus. The nested family links must not highlight the flagship.
+def card_style(card):
+    return card.evaluate('''el => {
+        const s=getComputedStyle(el);
+        return {background:s.backgroundColor, border:s.borderColor,
+                radius:s.borderRadius, transform:s.transform,
+                shadow:s.boxShadow,
+                colors:[el,...el.querySelectorAll('h2,h3,h4,p,span,strong,a')].map(x=>getComputedStyle(x).color)};
+    }''')
+
+def assert_highlight(page, card, target, label, mode="hover"):
+    page.mouse.move(0,0)
+    page.evaluate('document.activeElement.blur()')
+    before=card_style(card)
+    if mode=="hover":
+        target.hover()
+    else:
+        page.keyboard.press("Tab")
+        target.focus()
+        assert target.evaluate("el=>el.matches(':focus-visible')"),label
+    after=card_style(card)
+    assert after["border"]=="rgb(113, 157, 255)",(label,mode,before,after)
+    assert {k:v for k,v in before.items() if k!="border"}=={k:v for k,v in after.items() if k!="border"},(label,mode,before,after)
+    if mode=="focus":
+        assert target.evaluate("el=>getComputedStyle(el).outlineStyle")!="none",label
+    page.mouse.move(0,0)
+    page.evaluate('document.activeElement.blur()')
+    assert card_style(card)==before,(label,mode,"resting style not restored")
+
+def interaction_checks(browser):
+    page=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
+    for prefix in ("","en/"):
+        page.goto(base+"/"+prefix)
+        assert page.evaluate("matchMedia('(hover:hover) and (pointer:fine)').matches")
+        flagship=page.locator(".featured")
+        assert card_style(flagship)["background"]=="rgb(16, 27, 53)"
+        for mode in ("hover","focus"):
+            assert_highlight(page,flagship,flagship.locator(".flagship-copy"),"flagship",mode)
+            for card in page.locator(".project:not(.featured)").all():
+                assert_highlight(page,card,card.locator(".project-link"),"project",mode)
+            for link in flagship.locator(".family-link").all():
+                parent_before=card_style(flagship)
+                if mode=="hover": link.hover()
+                else:
+                    page.keyboard.press("Tab")
+                    link.focus()
+                    assert link.evaluate("el=>el.matches(':focus-visible')")
+                assert card_style(flagship)==parent_before,("family parent",mode)
+                page.mouse.move(0,0)
+                page.evaluate('document.activeElement.blur()')
+                assert_highlight(page,link,link,"family",mode)
+            for card in page.locator("#brands .domain").all():
+                assert_highlight(page,card,card,"homepage domain",mode)
+        flagship.locator(".flagship-copy").hover()
+        page.screenshot(path=str(results/f"flagship-hover-{prefix.replace('/','') or 'zh'}.png"))
+        page.goto(base+"/"+prefix+"projects/openaa/")
+        for mode in ("hover","focus"):
+            for card in page.locator(".profile-card").all():
+                assert_highlight(page,card,card,"related project",mode)
+        page.goto(base+"/"+prefix+"domain/")
+        card=page.locator(".catalog-card").first
+        for mode in ("hover","focus"):
+            for target in card.locator("a,button").all():
+                assert_highlight(page,card,target,"domain catalog",mode)
+    page.goto(base+"/domain/jozl.html")
+    for mode in ("hover","focus"):
+        for card in page.locator(".detail-related .domain").all():
+            assert_highlight(page,card,card,"related domain",mode)
+    page.close()
+    touch=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,reduced_motion="reduce")
+    touch.goto(base+"/")
+    assert not touch.evaluate("matchMedia('(hover:hover) and (pointer:fine)').matches")
+    card=touch.locator(".featured")
+    before=card_style(card)
+    card.locator(".flagship-copy").hover()
+    assert card_style(card)==before,"touch-only hover"
+    card.locator(".flagship-copy").tap()
+    assert touch.url==base+"/projects/openaa/"
+    touch.go_back()
+    assert card_style(touch.locator(".featured"))==before,"touch-only return"
+    touch.close()
+
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch()
@@ -100,7 +183,8 @@ try:
         page.goto(base+"/")
         assert page.locator(".footer-inner > span").inner_text()=="© 2030 WQTA.COM. All rights reserved."
         page.close()
+        interaction_checks(browser)
         browser.close()
-    print("PASS: Chromium 5 viewport widths, all project profiles and representative pages, navigation, language switch, overflow, 404, email and screenshots")
+    print("PASS: Chromium 5 viewport widths, all project profiles and representative pages, navigation, language switch, overflow, 404, email, card mouse/keyboard/touch states and screenshots")
 finally:
     server.shutdown()

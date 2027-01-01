@@ -1,0 +1,45 @@
+"""Real Chromium checks at the required viewport widths; screenshots for review."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+ROOT=Path(__file__).resolve().parents[1]
+results=ROOT/"test-results";results.mkdir(exist_ok=True)
+class Handler(SimpleHTTPRequestHandler):
+    def send_error(self, code, message=None, explain=None):
+        if code == 404:
+            data=(ROOT/"docs/404.html").read_bytes()
+            self.send_response(404);self.send_header("Content-Type","text/html; charset=utf-8");self.end_headers();self.wfile.write(data)
+        else: super().send_error(code,message,explain)
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(ROOT/"docs")))
+Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_port}"
+try:
+    with sync_playwright() as p:
+        browser=p.chromium.launch()
+        for width,height in [(320,800),(390,844),(768,1024),(1280,900),(1440,900)]:
+            page=browser.new_page(viewport={"width":width,"height":height},device_scale_factor=1,reduced_motion="reduce")
+            errors=[];page.on("pageerror",lambda err: errors.append(str(err)))
+            for route,label in [("/","zh"),("/en/","en"),("/privacy/","privacy-zh"),("/en/privacy/","privacy-en"),("/not-a-page/","404")]:
+                response=page.goto(base+route);assert response.status==(404 if label=="404" else 200)
+                assert page.locator("h1").is_visible()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(width,route,"overflow")
+                assert page.locator("nav").is_visible()
+                for a in page.locator("nav a").all():
+                    box=a.bounding_box();assert box and box["x"]>=0 and box["x"]+box["width"]<=width+1,(width,route,"nav")
+                if label in ("zh","en"):
+                    assert page.locator(".project").count()==4
+                    page.locator("nav a").first.click();assert page.evaluate("location.hash")=="#projects"
+                    assert page.locator("#projects").bounding_box()["y"]>=0
+                    page.goto(base+route)
+                    page.locator("nav .lang").click();assert page.locator("html").get_attribute("lang")==("en" if label=="zh" else "zh-CN")
+                    page.goto(base+route)
+                    assert page.locator(".email").get_attribute("href")=="mailto:323748@gmail.com"
+                page.screenshot(path=str(results/f"{label}-{width}.png"),full_page=True)
+            assert not errors,errors
+            page.close()
+        browser.close()
+    print("PASS: Chromium 5 viewport widths × 5 pages, navigation, language switch, overflow, 404, email and screenshots")
+finally:
+    server.shutdown()

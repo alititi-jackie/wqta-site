@@ -6,7 +6,7 @@ from urllib.parse import urlsplit, unquote
 import sys, xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from build import build
-from src.content import DOMAIN, EMAIL, PROJECTS, OPENAA_SITES
+from src.content import DOMAIN, EMAIL, PROJECTS, OPENAA_SITES, ASSET_DOMAINS, DOMAIN_GALLERY
 from src.catalog import DATA
 class HTML(HTMLParser):
     def __init__(self, text):
@@ -44,12 +44,16 @@ def check(root, preview=False):
             if u.fragment:
                 other=HTML(target.read_text());assert any(x.get("id")==u.fragment for _,x in other.tags),(path,ref)
         if path in ("index.html","en/index.html"):
-            assert all(doc.find("a",href=p["url"]) for p in PROJECTS)
+            assert [a["href"] for a in doc.find("a",**{"class":"flagship-copy"})+doc.find("a",**{"class":"project-link"})]==[p["url"] for p in PROJECTS]
+            assert len(PROJECTS)==7
+            prefix="../" if lang=="en" else ""
+            assert [a["href"] for a in doc.find("a",**{"class":"domain"})]==[prefix+"domain/"+slug+".html" for _,slug,_,_ in ASSET_DOMAINS]
+            assert doc.find("a",href=DOMAIN_GALLERY) and doc.find("a",href="domain/")
             assert [a["href"] for a in doc.find("a",**{"class":"family-link"})]==[link for _,_,link in OPENAA_SITES]
             assert doc.find("a",href="mailto:"+EMAIL)
             assert any(a.get("id")=="brands" for _,a in doc.tags)
             assert len([a for t,a in doc.tags if t=="article" and "featured" in a.get("class","").split()])==1
-            assert len([a for t,a in doc.tags if t=="article" and "project" in a.get("class","").split()])==4
+            assert len([a for t,a in doc.tags if t=="article" and "project" in a.get("class","").split()])==7
     assert (root/"assets/share.png").read_bytes()[:8]==b"\x89PNG\r\n\x1a\n"
     assert (root/".nojekyll").is_file()
     ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}

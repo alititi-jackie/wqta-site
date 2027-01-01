@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 from shutil import copyfile
 from urllib.parse import urlparse
-from src.content import DOMAIN, EMAIL, PROJECTS, DIRECTIONS, DOMAINS, COPY, OPENAA_SITES
+from src.content import DOMAIN, EMAIL, PROJECTS, DIRECTIONS, ASSET_DOMAINS, DOMAIN_GALLERY, COPY, OPENAA_SITES
 from src.catalog import build_catalog, DATA
 
 ROOT = Path(__file__).resolve().parent
@@ -97,19 +97,20 @@ def render(lang, kind, preview=False):
         cards = ""
         for p in PROJECTS:
             host = urlparse(p["url"]).netloc
-            sub = f'<span class="sub">{e(p["sub"])}</span>' if p.get("sub") else ""
+            name = p.get("name_en",p["name"]) if lang=="en" else p["name"]
             category = e(p["category_"+lang])
             feature = p.get("featured", False)
             if feature:
                 family_links = "".join(f'<a class="family-link" href="{e(link)}">{e(zh if lang=="zh" else en)}</a>' for zh,en,link in OPENAA_SITES)
-                cards += f'<article class="project featured"><div class="flagship-layout"><a class="flagship-copy" href="{e(p["url"])}" aria-label="{c["visit"]}：{e(p["name"])}"><span class="project-category">{c["featured"]} · {category}</span><h3>{e(p["name"])}</h3><p>{e(p[lang])}</p><span class="visit">{e(host)} <span aria-hidden="true">↗</span></span></a><div class="family-panel" role="group" aria-labelledby="family-title"><h4 id="family-title">{e(c["family"])}</h4><div class="family-grid">{family_links}</div></div></div></article>\n'
+                cards += f'<article class="project featured"><div class="flagship-layout"><a class="flagship-copy" href="{e(p["url"])}" aria-label="{c["visit"]}：{e(name)}"><span class="project-category">{c["featured"]} · {category}</span><h3>{e(name)}</h3><p>{e(p[lang])}</p><span class="visit">{e(host)} <span aria-hidden="true">↗</span></span></a><div class="family-panel" role="group" aria-labelledby="family-title"><h4 id="family-title">{e(c["family"])}</h4><div class="family-grid">{family_links}</div></div></div></article>\n'
                 continue
             else:
-                inner = f'<div class="project-top"><span class="mark {p["color"]}" aria-hidden="true">{e(p["mark"])}</span><span class="project-category">{category}</span></div><h3>{e(p["name"])}{sub}</h3><p>{e(p[lang])}</p><span class="visit">{e(host)} <span aria-hidden="true">↗</span></span>'
+                inner = f'<div class="project-top"><span class="mark {p["color"]}" aria-hidden="true">{e(p["mark"])}</span><span class="project-category">{category}</span></div><h3>{e(name)}</h3><p>{e(p[lang])}</p><span class="visit">{e(host)} <span aria-hidden="true">↗</span></span>'
                 style = "project"
-            cards += f'<article class="{style}"><a class="project-link" href="{e(p["url"])}" aria-label="{c["visit"]}：{e(p["name"])}">{inner}</a></article>\n'
+            cards += f'<article class="{style}"><a class="project-link" href="{e(p["url"])}" aria-label="{c["visit"]}：{e(name)}">{inner}</a></article>\n'
         focus = "".join(f'<article class="focus">{icon(key)}<div><h3>{e(name)}</h3><p>{e(zh if lang=="zh" else en)}</p></div></article>' for key,name,zh,en in DIRECTIONS)
-        domains = "".join(f'<a class="domain" href="{e(link)}"><span><strong>{e(name)}</strong><small>{e(zh if lang == "zh" else en)}</small></span><span class="domain-arrow" aria-hidden="true">↗</span></a>' for name,link,zh,en in DOMAINS)
+        domains = "".join(f'<a class="domain" href="{prefix}domain/{e(slug)}.html" hreflang="zh-CN"><span><strong>{e(name)}</strong><small>{e(zh if lang == "zh" else en)}</small></span><span class="domain-arrow" aria-hidden="true">↗</span></a>' for name,slug,zh,en in ASSET_DOMAINS)
+        asset_note = f'<p class="asset-note">{e(c["asset_note"])}</p>' if c["asset_note"] else ""
         translation = f'<p class="translation">{c["tagline"]}</p>' if c["tagline"] else ""
         main = f"""<main id="main">
 <section class="hero-section"><div class="wrap hero" aria-labelledby="hero-title">
@@ -122,7 +123,7 @@ def render(lang, kind, preview=False):
 <section class="section about-section" id="about"><div class="wrap">
 <div class="about-grid"><div><p class="section-label">{c["about"]}</p><h2>{c["abouttitle"]}</h2></div><p class="about-body">{c["aboutbody"]}</p></div>
 <h3 class="focus-title">{c["directions"]}</h3><div class="focus-grid">{focus}</div></div></section>
-<section class="section" id="brands" aria-labelledby="brands-title"><div class="wrap"><div class="section-heading"><h2 id="brands-title">{c["brands"]}</h2><p>{c["brandintro"]}</p></div><div class="domain-grid">{domains}</div><a class="more-link" href="domain/">{c["moredomains"]} <span aria-hidden="true">↗</span></a></div></section>
+<section class="section" id="brands" aria-labelledby="brands-title"><div class="wrap"><div class="section-heading"><h2 id="brands-title">{c["brands"]}</h2><p>{c["brandintro"]}</p></div><div class="domain-grid">{domains}</div>{asset_note}<div class="actions asset-actions"><a class="button primary" href="domain/">{c["moredomains"]}</a><a class="button secondary" href="{DOMAIN_GALLERY}">{c["domain_gallery"]} <span aria-hidden="true">↗</span></a></div></div></section>
 <section class="contact-section" id="contact"><div class="wrap contact-box"><div><p class="section-label">{c["contact"]}</p><h2>{c["contacttitle"]}</h2><p>{c["contactbody"]}</p></div><a class="button email" href="mailto:{EMAIL}">{EMAIL}<span aria-hidden="true">↗</span></a></div></section>
 </main>"""
     return head + '</head>\n<body>\n' + nav + '\n' + main + '\n' + footer + '\n</body>\n</html>\n'

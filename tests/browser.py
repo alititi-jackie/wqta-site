@@ -7,7 +7,7 @@ from threading import Thread
 import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from src.content import OPENAA_SITES
+from src.content import OPENAA_SITES, PROJECTS, ASSET_DOMAINS, DOMAIN_GALLERY
 results=ROOT/"test-results";results.mkdir(exist_ok=True)
 class Handler(SimpleHTTPRequestHandler):
     def send_error(self, code, message=None, explain=None):
@@ -32,7 +32,19 @@ try:
                 for a in page.locator("nav a:visible").all():
                     box=a.bounding_box();assert box and box["x"]>=0 and box["x"]+box["width"]<=width+1,(width,route,"nav")
                 if label in ("zh","en"):
-                    assert page.locator(".project").count()==4
+                    assert page.locator(".project").count()==7
+                    projects=page.locator(".project")
+                    for tile,project in zip(projects.all(),PROJECTS):
+                        name=project.get("name_en",project["name"]) if label=="en" else project["name"]
+                        assert tile.locator("h3").inner_text()==name
+                        assert tile.locator(".flagship-copy, .project-link").get_attribute("href")==project["url"]
+                        box=tile.bounding_box()
+                        assert box and box["x"]>=0 and box["x"]+box["width"]<=width+1
+                    assert page.locator("#brands .domain").count()==len(ASSET_DOMAINS)
+                    assert page.locator("#brands a[href='"+DOMAIN_GALLERY+"']").is_visible()
+                    assert page.locator("#brands a[href='domain/']").is_visible()
+                    columns=page.locator(".projects").evaluate("(el)=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
+                    assert columns==(1 if width<=360 else 2 if width<=680 else 3)
                     family=page.locator(".family-link")
                     assert family.count()==len(OPENAA_SITES)==8
                     for link,(zh,en,url) in zip(family.all(),OPENAA_SITES):

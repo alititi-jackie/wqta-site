@@ -97,8 +97,9 @@ def interaction_checks(browser):
     card.locator(".flagship-copy").hover()
     assert card_style(card)==before,"touch-only hover"
     card.locator(".flagship-copy").tap()
-    assert touch.url==base+"/projects/openaa/"
-    touch.go_back()
+    touch.wait_for_url(base+"/projects/openaa/",wait_until="domcontentloaded")
+    touch.go_back(wait_until="domcontentloaded")
+    touch.wait_for_url(base+"/",wait_until="domcontentloaded")
     assert card_style(touch.locator(".featured"))==before,"touch-only return"
     touch.close()
 

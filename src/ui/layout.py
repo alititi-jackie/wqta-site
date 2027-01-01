@@ -80,14 +80,16 @@ def layout(lang,route,title,desc,main,*,preview=False,alternate=None,missing=Fal
         for script in ["vendor/scripts/actions.js","vendor/toast.js","actions.js","catalog.js"]:
             if script=="catalog.js" and not route.startswith(("domain/","en/domain/")):continue
             head+=f'<script defer src="{root}assets/{script}"></script>\n'
+    go_label="Open OpenAA Go" if en else "打开 OpenAA Go 搜索"
     nav=f"""<a class="skip" href="#main">{c['skip']}</a>
 <header class="top"><div class="wrap top-inner">
 <a class="logo" href="{href(home)}" aria-label="WQTA.COM">{logo()}<span class="com">COM</span></a>
 <nav aria-label="{'Main navigation' if en else '主导航'}">
 <a href="{nav_home}#projects">{c['projectnav']}</a><a class="nav-brands" href="{nav_home}#brands">{c['brandnav']}</a><a href="{href(home+'about/')}">{c['aboutnav']}</a><a href="{nav_home}#contact">{c['contact']}</a>
 <a class="lang" href="{href(lang_target)}" hreflang="{COPY[other]['lang']}" lang="{COPY[other]['lang']}" aria-label="{'简体中文' if en else ('English domain directory' if not has_alternate and route.startswith('domain/') else 'English')}">{'中文' if en else 'EN'}</a>
+<a class="nav-go" href="https://go.openaa.com/" aria-label="{go_label}" title="{go_label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6" rx="1.2"/><rect x="14.5" y="3.5" width="6" height="6" rx="1.2"/><rect x="3.5" y="14.5" width="6" height="6" rx="1.2"/><rect x="14.5" y="14.5" width="6" height="6" rx="1.2"/></svg></a>
 </nav></div></header>"""
-    links=[(nav_home+"#projects",c["projectnav"]),(nav_home+"#brands",c["brandnav"]),(href(home+"about/"),c["aboutnav"]),(nav_home+"#contact",c["contact"]),(href(home+"projects/go/"),"OpenAA Go"),(href(home+"privacy/"),c["privacy"])]
+    links=[(nav_home+"#projects",c["projectnav"]),(nav_home+"#brands",c["brandnav"]),(href(home+"about/"),c["aboutnav"]),(nav_home+"#contact",c["contact"]),("https://go.openaa.com/","OpenAA Go"),(href(home+"privacy/"),c["privacy"])]
     # Preserve the common copyright and navigation across all page types.
     footer=f'<footer class="footer"><div class="wrap footer-inner">{COPYRIGHT}<div class="links">'+''.join(f'<a href="{link}">{e(label)}</a>' for link,label in links)+'</div></div></footer>'
     return head+'</head>\n<body>\n'+nav+'\n'+main+'\n'+footer+'\n</body>\n</html>\n'

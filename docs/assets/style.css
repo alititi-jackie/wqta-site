@@ -140,6 +140,19 @@ h3{font-size:25px;line-height:1.22;margin:0;letter-spacing:-.035em}
 .detail-related .domain{min-width:0}
 @media(max-width:1000px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.catalog-page,.detail-page{padding-block:35px 50px}.catalog-grid,.detail-grid,.detail-related{grid-template-columns:1fr}.catalog-card{padding:19px}.catalog-card h2{font-size:20px}.catalog-controls{padding:15px}.detail-hero{padding:21px}.detail-section{padding-block:24px}.detail-section h2{font-size:24px}.catalog-contact{padding:20px}}
+
+/* Keep all five header links accessible on compact English screens. */
+@media(max-width:420px){
+  html[lang="en"] .top-inner{width:calc(100% - 20px);gap:4px}
+  html[lang="en"] .top nav{gap:6px;font-size:12px}
+}
+@media(max-width:360px){
+  html[lang="en"] .top-inner{width:calc(100% - 16px);gap:4px}
+  html[lang="en"] .top .logo{font-size:20px}
+  html[lang="en"] .top nav{gap:4px;font-size:11px}
+  html[lang="en"] .top .lang{padding-inline:3px}
+  html[lang="en"] .top .nav-go{width:30px;height:30px;flex-basis:30px}
+}
 /* Shared project, brand information and history components. */
 .profile-page{padding-block:28px 72px;max-width:1050px;min-height:65vh}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:0 0 22px;overflow-wrap:anywhere}

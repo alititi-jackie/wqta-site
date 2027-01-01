@@ -116,6 +116,9 @@ try:
                 assert page.locator(".footer-inner > span").inner_text()==f"© {year} WQTA.COM. All rights reserved."
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(width,route,"overflow")
                 assert page.locator("nav").is_visible()
+                header_height=62 if width<=680 else 60
+                assert abs(page.locator(".top-inner").bounding_box()["height"]-header_height)<1,(width,route,"header height")
+                assert page.evaluate("getComputedStyle(document.documentElement).scrollPaddingTop")==f"{header_height+12}px",(width,route,"anchor padding")
                 for a in page.locator("nav a:visible").all():
                     box=a.bounding_box();assert box and box["x"]>=0 and box["x"]+box["width"]<=width+1,(width,route,"nav")
                 if label in ("zh","en"):
@@ -150,7 +153,7 @@ try:
                     page.unroute("https://**/*")
                     page.goto(base+route)
                     page.locator("nav a").first.click();assert page.evaluate("location.hash")=="#projects"
-                    assert page.locator("#projects").bounding_box()["y"]>=0
+                    assert page.locator("#projects").bounding_box()["y"]>=page.locator(".top").bounding_box()["height"],(width,route,"anchor obscured by header")
                     page.goto(base+route)
                     page.locator("nav .lang").click();assert page.locator("html").get_attribute("lang")==("en" if label=="zh" else "zh-CN")
                     page.goto(base+route)

@@ -1,2 +1,40 @@
-# wqta-site
-WQTA.COM — Work Quietly, Think Ahead. Independent digital products and projects.
+# WQTA.COM
+**Work Quietly, Think Ahead.** · 低调做事，提前布局。
+
+独立数字产品与项目展示入口。与 JOZL、OpenAA 的仓库和部署完全独立。
+
+## 开发
+- `src/content.py`：中英文字段、联系方式、项目统一配置。添加项目只需维护 PROJECTS。
+- `src/style.css`：共用响应式样式；`src/*.svg`：品牌图形；`src/share.png`：社交分享图（1200×630）。
+- `build.py`：无第三方依赖的 Python 静态生成器。
+- `docs/`：生成后提交的静态网站，GitHub Pages 直接发布，无运行时 JS、数据库、登录、追踪脚本或付费依赖。
+
+```sh
+python build.py
+python tests/check.py
+python build.py --preview --output .preview
+python -m http.server 8000 --directory .preview
+```
+
+预览地址 http://localhost:8000/；预览产物带页面 noindex/nofollow、robots 全站禁止抓取。生产 docs 不用于公开 PR 预览。PR 的 Actions artifact 可下载预览及浏览器截图；解压后用静态服务器打开。无需另建可索引的公网预览站。
+
+如需本地执行真实浏览器测试：
+```sh
+python -m pip install playwright==1.51.0
+python -m playwright install chromium
+python tests/browser.py
+```
+测试覆盖 320、390、768、1280、1440px，以及两语言首页、隐私页、404。截图在 test-results/，CI 同时检查生成结果、站内链接、语言、SEO 和预览索引策略。
+
+## 发布步骤（站长验收后）
+1. 核对 PR 和浏览器截图，合并 main。GitHub Settings → Pages 选择 Deploy from a branch、main、/docs。
+2. 在更改任何 DNS 前查询 wqta.com 和 www.wqta.com 的 A/AAAA/CNAME、MX、TXT、CAA，保存现有记录与 HTTPS/重定向状态，确认无现有业务被影响；只在授权后更改必要的 Web 主机记录，保留邮件等无关记录。
+3. 在 GitHub Pages 设置 Custom domain 为 wqta.com；按 GitHub 当时的官方文档配置 apex 及 www，注意验证域名所有权并避免域名接管。Pages 的自定义域名设置可生成 docs/CNAME；将其保留在 main。此次 PR 故意不添加 CNAME，也不更改 Pages 或 DNS 设置。
+4. 等待 DNS 和 TLS 生效，启用 Enforce HTTPS。实际验证 https://wqta.com/、/en/、/privacy/、/en/privacy/、/robots.txt、/sitemap.xml、404 HTTP 状态、分享图、www → apex 的永久重定向及 HTTP → HTTPS。
+5. 正式站上线后再次检查所有链接和索引状态。仅在另行确认后迁移 JOZL；本项目不会修改 JOZL 或 OpenAA。
+
+## 核查记录
+- 公开 JOZL 首页已经核对，沿用其公开邮箱 323748@gmail.com。
+- 四条项目链接均在公开站点查到真实内容。NumberMobi 当前访问站点显示为 OpenAA Number / OpenAA 手机靓号，所以卡片兼顾两名称。
+- WQTA apex 和 www 在本次公开网页查询中不可访问；当前执行环境的 DNS 查询也未能解析，故正式 DNS/HTTPS 状态不能据此断言，必须在发布前独立验证。
+- 隐私政策按静态站及计划 GitHub Pages 托管编写；若实际托管方式或数据处理发生变化应同步更新。

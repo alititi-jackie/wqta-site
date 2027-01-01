@@ -51,6 +51,10 @@ with TemporaryDirectory() as temp:
     out=Path(temp)/"production";build(out)
     generated={p.relative_to(out):p.read_bytes() for p in out.rglob("*") if p.is_file()}
     committed={p.relative_to(ROOT/"docs"):p.read_bytes() for p in (ROOT/"docs").rglob("*") if p.is_file()}
+    # Pages writes the domain file when a custom domain is configured; it is not generated.
+    cname=committed.pop(Path("CNAME"),None)
+    if cname is not None:
+        assert cname.decode("utf-8").strip()==urlsplit(DOMAIN).hostname,"Unexpected Pages custom domain"
     assert generated==committed,"Run python build.py and commit generated docs/"
     pre=Path(temp)/"preview";build(pre,True);check(pre,True)
 print("PASS: all 5 pages, local links/anchors, language, SEO, privacy, assets, sitemap, preview noindex, reproducible build")

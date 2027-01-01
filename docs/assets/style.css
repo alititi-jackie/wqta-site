@@ -1,9 +1,9 @@
-:root{color-scheme:light;--ink:#101828;--muted:#526075;--blue:#2563eb;--blue-dark:#1d4ed8;--line:#dce3ed;--paper:#fff;--soft:#f5f7fb;--dark:#101b35;--max:1200px}
+:root{color-scheme:light;--ink:#101828;--muted:#526075;--blue:#2563eb;--blue-dark:#1d4ed8;--line:#dce3ed;--paper:#fff;--soft:#f5f7fb;--dark:#101b35;--card-highlight:#719dff;--max:1200px}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-a:focus-visible{outline:3px solid #3478ff;outline-offset:4px;border-radius:5px}
+a:focus-visible{outline:3px solid #3478ff;outline-offset:4px}
 .wrap{width:min(var(--max),calc(100% - 96px));margin-inline:auto}
 .skip{position:absolute;top:0;left:16px;padding:12px;background:white;z-index:10;transform:translateY(-150%)}
 .skip:focus{transform:none}
@@ -41,8 +41,7 @@ nav a:hover,.footer a:hover{color:var(--blue)}
 h2{font-size:clamp(32px,4vw,49px);line-height:1.12;letter-spacing:-.045em;margin:0;font-weight:780}
 .section-heading p{font-size:15px;color:var(--muted);margin:0;max-width:460px;line-height:1.75}
 .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.project{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--soft);overflow:hidden;transition:border-color .18s,background-color .18s}
-.project:hover,.project:focus-within{border-color:#88a9f1;background:#eef3fd}
+.project{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--soft);overflow:hidden}
 .project-link{display:flex;flex-direction:column;padding:27px;height:100%;min-height:234px}
 .project-top{display:flex;gap:10px;align-items:center;margin-bottom:22px}
 .mark{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:8px;background:#e4edff;color:#1d4ed8;font-size:15px;font-weight:800;letter-spacing:-.055em}
@@ -53,9 +52,8 @@ h3{font-size:25px;line-height:1.22;margin:0;letter-spacing:-.035em}
 .visit{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:650;color:var(--blue-dark);font-size:14px;margin-top:auto;overflow-wrap:anywhere}
 .visit span{font-size:20px;line-height:1;font-weight:500}
 .featured{grid-column:1/-1;background:var(--dark);border-color:var(--dark);color:#fff}
-.featured:focus-within{border-color:#71a4ff}
 .featured .flagship-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:45px;align-items:center;padding:35px 40px;min-height:300px}
-.flagship-copy{display:flex;flex-direction:column;align-self:center;min-width:0}.flagship-copy:hover .visit{text-decoration:underline}
+.flagship-copy{display:flex;flex-direction:column;align-self:center;min-width:0}
 .featured .project-category{color:#b9cef5;font-size:13px;font-weight:650;margin-bottom:15px}
 .featured h3{font-size:clamp(39px,5vw,58px);font-weight:800;letter-spacing:-.06em}
 .featured p{font-size:17px;color:#d0daeb;margin:15px 0 28px;max-width:540px}
@@ -63,7 +61,7 @@ h3{font-size:25px;line-height:1.22;margin:0;letter-spacing:-.035em}
 .family-panel{border:1px solid #41577e;border-radius:13px;padding:24px;background:#1b2b4b;min-width:0}
 .family-panel h4{font-size:17px;color:#fff;font-weight:700;line-height:1.35;margin:0 0 14px}
 .family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.family-link{display:flex;align-items:center;min-height:44px;padding:8px 12px;background:#253b61;border:1px solid #3e5276;color:#e2ebff;border-radius:6px;font-size:13px;font-weight:600;overflow-wrap:anywhere}.family-link:hover,.family-link:focus-visible{background:#36578a;border-color:#80a7ef;color:white}
+.family-link{display:flex;align-items:center;min-height:44px;padding:8px 12px;background:#253b61;border:1px solid #3e5276;color:#e2ebff;border-radius:6px;font-size:13px;font-weight:600;overflow-wrap:anywhere}
 .about-section{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .section-label{color:var(--blue-dark);font-size:13px;font-weight:700;margin:0 0 14px}
 .about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:65px;align-items:start}
@@ -76,8 +74,7 @@ h3{font-size:25px;line-height:1.22;margin:0;letter-spacing:-.035em}
 .focus h3{font-size:15px;letter-spacing:-.02em;line-height:1.3}
 .focus p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
 .domain-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.domain{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:9px;padding:18px 14px;min-width:0;background:#fff;transition:background-color .18s}
-.domain:hover{background:#eff4fe;border-color:#9fb9ef}
+.domain{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:9px;padding:18px 14px;min-width:0;background:#fff}
 .domain strong{font-size:14px;letter-spacing:-.025em;overflow-wrap:anywhere;display:block}
 .domain small{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.45}
 .domain-arrow{color:var(--blue-dark)}
@@ -116,7 +113,6 @@ h3{font-size:25px;line-height:1.22;margin:0;letter-spacing:-.035em}
 .catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .catalog-card{border:1px solid var(--line);border-radius:12px;padding:23px;display:flex;flex-direction:column;min-width:0;background:#fff}
 .catalog-card h2{font-size:22px;line-height:1.3;overflow-wrap:anywhere}
-.catalog-card h2 a:hover{color:var(--blue-dark)}
 .catalog-card p{font-size:14px;color:var(--muted);line-height:1.75;margin:12px 0}
 .catalog-tags{display:flex;flex-wrap:wrap;gap:6px;margin:3px 0 18px}
 .catalog-tags span{background:#eaf0fc;color:#334f86;border-radius:4px;font-size:12px;padding:4px 8px}
@@ -165,8 +161,7 @@ h3{font-size:25px;line-height:1.22;margin:0;letter-spacing:-.035em}
 .feature-list li::before{content:"";position:absolute;width:7px;height:7px;background:var(--blue);border-radius:50%;top:22px;left:16px}
 .profile-related{margin-top:42px}
 .profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.profile-card{display:flex;gap:13px;align-items:flex-start;min-width:0;padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--paper);transition:background-color .15s,border-color .15s}
-.profile-card:hover,.profile-card:focus-visible{border-color:var(--blue);background:var(--soft)}
+.profile-card{display:flex;gap:13px;align-items:flex-start;min-width:0;padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
 .profile-card .mark{flex:0 0 auto;width:43px;height:43px;font-size:12px;border-radius:9px}
 .profile-card>div{min-width:0;flex:1}
 .profile-card strong{font-size:16px;line-height:1.35;overflow-wrap:anywhere;display:block}
@@ -214,4 +209,23 @@ h3{font-size:25px;line-height:1.22;margin:0;letter-spacing:-.035em}
 .feature-list-detailed li{padding:15px 15px 15px 31px}
 .feature-list-detailed li::before{top:23px;left:14px}
 .feature-list-detailed h3{font-size:16px}
+}
+
+/* Shared card interactions: keep resting surfaces and text colors in every state.
+   Only the actual interactive region responds, never the parent flagship when
+   moving across a family link. Touch-only devices do not get hover feedback. */
+:is(.project,.family-link,.domain,.profile-card,.catalog-card){transition:border-color .18s}
+:is(.project:not(.featured):has(.project-link:focus-visible),.featured:has(.flagship-copy:focus-visible),.family-link:focus-visible,.domain:focus-visible,.profile-card:focus-visible,.catalog-card:has(:is(a,button):focus-visible)){border-color:var(--card-highlight)}
+:is(.project-link,.flagship-copy):focus-visible{outline-offset:-4px}
+:is(.project-link,.flagship-copy):focus-visible .visit,
+.domain:focus-visible strong,.profile-card:focus-visible strong,
+.family-link:focus-visible,.catalog-card a:focus-visible{text-decoration:underline}
+@media(hover:hover) and (pointer:fine){
+  :is(.project:not(.featured):hover,.featured:has(.flagship-copy:hover),.family-link:hover,.domain:hover,.profile-card:hover,.catalog-card:has(:is(a,button):hover)){border-color:var(--card-highlight)}
+  :is(.project-link,.flagship-copy):hover .visit,
+  .domain:hover strong,.profile-card:hover strong,
+  .family-link:hover,.catalog-card a:hover{text-decoration:underline}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(.project,.family-link,.domain,.profile-card,.catalog-card){transition:none}
 }

@@ -23,8 +23,7 @@
 .feature-list li::before{content:"";position:absolute;width:7px;height:7px;background:var(--blue);border-radius:50%;top:22px;left:16px}
 .profile-related{margin-top:42px}
 .profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.profile-card{display:flex;gap:13px;align-items:flex-start;min-width:0;padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--paper);transition:background-color .15s,border-color .15s}
-.profile-card:hover,.profile-card:focus-visible{border-color:var(--blue);background:var(--soft)}
+.profile-card{display:flex;gap:13px;align-items:flex-start;min-width:0;padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
 .profile-card .mark{flex:0 0 auto;width:43px;height:43px;font-size:12px;border-radius:9px}
 .profile-card>div{min-width:0;flex:1}
 .profile-card strong{font-size:16px;line-height:1.35;overflow-wrap:anywhere;display:block}
@@ -72,4 +71,23 @@
 .feature-list-detailed li{padding:15px 15px 15px 31px}
 .feature-list-detailed li::before{top:23px;left:14px}
 .feature-list-detailed h3{font-size:16px}
+}
+
+/* Shared card interactions: keep resting surfaces and text colors in every state.
+   Only the actual interactive region responds, never the parent flagship when
+   moving across a family link. Touch-only devices do not get hover feedback. */
+:is(.project,.family-link,.domain,.profile-card,.catalog-card){transition:border-color .18s}
+:is(.project:not(.featured):has(.project-link:focus-visible),.featured:has(.flagship-copy:focus-visible),.family-link:focus-visible,.domain:focus-visible,.profile-card:focus-visible,.catalog-card:has(:is(a,button):focus-visible)){border-color:var(--card-highlight)}
+:is(.project-link,.flagship-copy):focus-visible{outline-offset:-4px}
+:is(.project-link,.flagship-copy):focus-visible .visit,
+.domain:focus-visible strong,.profile-card:focus-visible strong,
+.family-link:focus-visible,.catalog-card a:focus-visible{text-decoration:underline}
+@media(hover:hover) and (pointer:fine){
+  :is(.project:not(.featured):hover,.featured:has(.flagship-copy:hover),.family-link:hover,.domain:hover,.profile-card:hover,.catalog-card:has(:is(a,button):hover)){border-color:var(--card-highlight)}
+  :is(.project-link,.flagship-copy):hover .visit,
+  .domain:hover strong,.profile-card:hover strong,
+  .family-link:hover,.catalog-card a:hover{text-decoration:underline}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(.project,.family-link,.domain,.profile-card,.catalog-card){transition:none}
 }

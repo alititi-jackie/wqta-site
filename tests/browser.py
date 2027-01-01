@@ -116,6 +116,9 @@ try:
                 assert page.locator(".footer-inner > span").inner_text()==f"© {year} WQTA.COM. All rights reserved."
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(width,route,"overflow")
                 assert page.locator("nav").is_visible()
+                assert page.locator("nav .nav-go").is_visible()
+                assert page.locator("nav .nav-go").get_attribute("href")=="https://go.openaa.com/"
+                assert page.locator('.footer a[href="https://go.openaa.com/"]').count()==1
                 header_height=60
                 assert abs(page.locator(".top-inner").bounding_box()["height"]-header_height)<1,(width,route,"header height")
                 assert page.evaluate("getComputedStyle(document.documentElement).scrollPaddingTop")==f"{header_height+12}px",(width,route,"anchor padding")

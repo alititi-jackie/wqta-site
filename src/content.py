@@ -1,7 +1,19 @@
 DOMAIN = "https://wqta.com"
 EMAIL = "323748@gmail.com"
+# OpenAA UI sites.json is the authoritative public family-menu list.
+# Keep this build-time snapshot in its original order; no runtime cross-site dependency.
+OPENAA_SITES = [
+    ("OpenAA", "OpenAA", "https://openaa.com/"),
+    ("Go搜索", "Go Search", "https://go.openaa.com/"),
+    ("EN英语", "EN English", "https://en.openaa.com/"),
+    ("Nav导航", "Nav Directory", "https://nav.openaa.com/"),
+    ("DMV题库", "DMV Practice", "https://dmv.openaa.com/"),
+    ("Tools工具", "Tools", "https://tools.openaa.com/"),
+    ("Box百宝箱", "Box Toolbox", "https://box.openaa.com/"),
+    ("Number手机靓号", "Number", "https://number.openaa.com/"),
+]
 PROJECTS = [
-    dict(name="OpenAA", mark="OA", color="oaa", featured=True, category_zh="美国华人生活平台", category_en="Community platform", features_zh=["招聘求职","房屋租售","生活导航","实用工具"], features_en=["Jobs","Housing","Local guides","Useful tools"], url="https://openaa.com/", zh="面向美国华人的生活服务与实用信息平台，涵盖求职、住房、生活导航和实用工具。", en="A practical community resource for Chinese Americans, covering jobs, housing, everyday information and useful tools."),
+    dict(name="OpenAA", mark="OA", color="oaa", featured=True, category_zh="美国华人生活平台", category_en="Community platform", url="https://openaa.com/", zh="面向美国华人的生活服务与实用信息平台，涵盖求职、住房、生活导航和实用工具。", en="A practical community resource for Chinese Americans, covering jobs, housing, everyday information and useful tools."),
     dict(name="OneGoBuy", mark="OG", color="ogb", category_zh="购物导航", category_en="Shopping directory", url="https://onegobuy.com/", zh="一站式购物导航与消费入口。", en="A one-stop shopping directory and starting point for everyday purchases."),
     dict(name="NumberMobi", mark="NM", color="num", category_zh="手机靓号", category_en="Mobile numbers", url="https://number.openaa.com/", sub="OpenAA Number", zh="美国手机靓号展示及相关服务。", en="A showcase of memorable U.S. mobile numbers and related services."),
     dict(name="OpenAA Domains", mark="AD", color="dom", category_zh="数字品牌资产", category_en="Digital brands", url="https://domains.openaa.com/", zh="精品域名与数字品牌资产展示。", en="A showcase of premium domains and digital brand assets."),
@@ -21,7 +33,7 @@ DIRECTIONS = [
 ]
 COPY = {
     "zh": dict(lang="zh-CN", title="WQTA.COM｜独立数字产品开发与项目展示", desc="WQTA — 低调做事，提前布局。专注网站开发、人工智能、自动化及数字品牌建设，创造简单、可靠、实用的数字产品。",
-        projects="精选项目", projectnav="项目", brands="核心数字品牌", brandnav="品牌", projectintro="从真实需求出发，持续建设简单、实用、值得长期使用的数字产品。", brandintro="连接正在建设的产品与数字品牌。", moredomains="查看全部域名", featured="核心项目", abouttitle="把想法变成有用的产品。", contacttitle="让好的想法成为现实。", about="关于 WQTA", aboutnav="关于", contact="联系", directions="开发方向", explore="探索项目", learn="了解 WQTA", visit="访问网站", privacy="隐私政策", skip="跳至主要内容",
+        projects="精选项目", projectnav="项目", brands="核心数字品牌", brandnav="品牌", projectintro="从真实需求出发，持续建设简单、实用、值得长期使用的数字产品。", brandintro="连接正在建设的产品与数字品牌。", moredomains="查看全部域名", featured="核心项目", family="OpenAA 系列网站", abouttitle="把想法变成有用的产品。", contacttitle="让好的想法成为现实。", about="关于 WQTA", aboutnav="关于", contact="联系", directions="开发方向", explore="探索项目", learn="了解 WQTA", visit="访问网站", privacy="隐私政策", skip="跳至主要内容",
         tagline="低调做事，提前布局。", intro="专注网站开发、人工智能、自动化及数字品牌建设，创造简单、可靠、实用的数字产品。",
         aboutbody="WQTA 是一个专注于实用数字产品的独立开发品牌。我们相信好的技术应该简单、可靠，并能解决实际生活中的问题。通过网站、人工智能、自动化和实用工具，持续探索及建设具有长期价值的数字产品。",
         contactbody="欢迎交流网站开发、AI、数字产品与品牌合作。", privacydesc="了解 WQTA.COM 如何处理访问、电子邮件和外部链接涉及的信息。",
@@ -34,7 +46,7 @@ COPY = {
             ("联系与更新", "如有隐私问题，请通过下方电子邮箱联系。本站功能变化时，本政策将相应更新。"),
         ]),
     "en": dict(lang="en", title="WQTA.COM | Independent Digital Products & Projects", desc="WQTA — Work Quietly, Think Ahead. Building simple, reliable, practical digital products across the web, AI, automation and digital brands.",
-        projects="Selected projects", projectnav="Projects", brands="Digital brands", brandnav="Brands", projectintro="Built around real needs, with a focus on useful products that last.", brandintro="Connecting active projects and digital brands.", moredomains="Explore all domains", featured="Flagship project", abouttitle="Build things that are useful.", contacttitle="Let’s build something useful.", about="About WQTA", aboutnav="About", contact="Contact", directions="Development focus", explore="Explore projects", learn="About WQTA", visit="Visit website", privacy="Privacy policy", skip="Skip to main content",
+        projects="Selected projects", projectnav="Projects", brands="Digital brands", brandnav="Brands", projectintro="Built around real needs, with a focus on useful products that last.", brandintro="Connecting active projects and digital brands.", moredomains="Explore all domains", featured="Flagship project", family="OpenAA websites", abouttitle="Build things that are useful.", contacttitle="Let’s build something useful.", about="About WQTA", aboutnav="About", contact="Contact", directions="Development focus", explore="Explore projects", learn="About WQTA", visit="Visit website", privacy="Privacy policy", skip="Skip to main content",
         tagline="", intro="Focused on web development, AI, automation and digital brands. Creating simple, reliable and practical digital products.",
         aboutbody="WQTA is an independent development brand focused on practical digital products. We believe good technology should be simple, reliable and solve real problems. Through websites, AI, automation and useful tools, we keep exploring and building digital products with lasting value.",
         contactbody="Let's connect about web development, AI, digital products and brand collaboration.", privacydesc="Learn how WQTA.COM handles visits, email communications and external links.",

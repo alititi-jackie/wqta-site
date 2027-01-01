@@ -6,12 +6,18 @@ from urllib.parse import urlsplit, unquote
 import sys, xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from build import build
-from src.content import DOMAIN, EMAIL, PROJECTS
+from src.content import DOMAIN, EMAIL, PROJECTS, OPENAA_SITES
 from src.catalog import DATA
 class HTML(HTMLParser):
     def __init__(self, text):
-        super().__init__(); self.tags=[];self.feed(text)
-    def handle_starttag(self, tag, attrs): self.tags.append((tag,dict(attrs)))
+        super().__init__(); self.tags=[];self.in_anchor=False;self.feed(text)
+    def handle_starttag(self, tag, attrs):
+        if tag=="a":
+            assert not self.in_anchor,"Nested anchors"
+            self.in_anchor=True
+        self.tags.append((tag,dict(attrs)))
+    def handle_endtag(self, tag):
+        if tag=="a": self.in_anchor=False
     def find(self, tag, **attrs): return [a for t,a in self.tags if t==tag and all(a.get(k)==v for k,v in attrs.items())]
 def check(root, preview=False):
     pages=["index.html","en/index.html","privacy/index.html","en/privacy/index.html","404.html","domain/index.html","en/domain/index.html"]+["domain/"+d["slug"]+".html" for d in DATA]
@@ -39,6 +45,7 @@ def check(root, preview=False):
                 other=HTML(target.read_text());assert any(x.get("id")==u.fragment for _,x in other.tags),(path,ref)
         if path in ("index.html","en/index.html"):
             assert all(doc.find("a",href=p["url"]) for p in PROJECTS)
+            assert [a["href"] for a in doc.find("a",**{"class":"family-link"})]==[link for _,_,link in OPENAA_SITES]
             assert doc.find("a",href="mailto:"+EMAIL)
             assert any(a.get("id")=="brands" for _,a in doc.tags)
             assert len([a for t,a in doc.tags if t=="article" and "featured" in a.get("class","").split()])==1

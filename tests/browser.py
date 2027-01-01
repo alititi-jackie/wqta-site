@@ -4,7 +4,10 @@ from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
+import sys
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from src.content import OPENAA_SITES
 results=ROOT/"test-results";results.mkdir(exist_ok=True)
 class Handler(SimpleHTTPRequestHandler):
     def send_error(self, code, message=None, explain=None):
@@ -30,6 +33,19 @@ try:
                     box=a.bounding_box();assert box and box["x"]>=0 and box["x"]+box["width"]<=width+1,(width,route,"nav")
                 if label in ("zh","en"):
                     assert page.locator(".project").count()==4
+                    family=page.locator(".family-link")
+                    assert family.count()==len(OPENAA_SITES)==8
+                    for link,(zh,en,url) in zip(family.all(),OPENAA_SITES):
+                        assert link.is_visible() and link.get_attribute("href")==url
+                        assert link.inner_text()==(zh if label=="zh" else en)
+                        box=link.bounding_box()
+                        assert box and box["height"]>=43 and box["x"]>=0 and box["x"]+box["width"]<=width+1
+                    # Intercept the external request to verify the tile really navigates independently.
+                    page.route("https://**/*",lambda r:r.fulfill(body="Destination",content_type="text/plain"))
+                    family.nth(3).click()
+                    assert page.url==OPENAA_SITES[3][2]
+                    page.unroute("https://**/*")
+                    page.goto(base+route)
                     page.locator("nav a").first.click();assert page.evaluate("location.hash")=="#projects"
                     assert page.locator("#projects").bounding_box()["y"]>=0
                     page.goto(base+route)

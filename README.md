@@ -46,3 +46,7 @@ python tests/browser.py
 - 分类搜索、复制、分享仅在域名库使用小型原生 JS；首页仍无运行时 JS。原公开邮箱及域名咨询微信保留，站点不提供复杂表单。
 - 旧页面的出售、组合购买、价格及过户承诺改为中性的咨询文案，避免把过去的展示当作当前有效的出售承诺；正在使用的域名不列为确定可售。域名馆依然独立，WQTA 可作为旧路径承接入口。
 - WQTA 正式域名保持不变。日后 JOZL 迁移应保留路径（/ → WQTA /；/domain/ 与 /domain/*.html → WQTA 对应页面），核验后再处理 301。不修改 JOZL 仓库、DNS 或 OpenAA 系列。
+
+## OpenAA 家族入口
+- 首页旗舰卡片的独立入口名单来自 `alititi-jackie/openaa-ui/sites.json`，保持 8 站原顺序及中英文标签。在 `src/content.py` 一处维护静态快照；不在运行时加载 OpenAA 的 CSS/JS，也不修改 OpenAA 仓库。
+- 主站入口及每个子站链接独立可点击（无嵌套链接）。Domains 继续独立展示，遵循 OpenAA 家族菜单不列 Domains 的约定。

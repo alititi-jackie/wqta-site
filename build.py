@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 from shutil import copyfile
 from urllib.parse import urlparse
-from src.content import DOMAIN, EMAIL, PROJECTS, DIRECTIONS, DOMAINS, COPY
+from src.content import DOMAIN, EMAIL, PROJECTS, DIRECTIONS, DOMAINS, COPY, OPENAA_SITES
 from src.catalog import build_catalog, DATA
 
 ROOT = Path(__file__).resolve().parent
@@ -101,9 +101,9 @@ def render(lang, kind, preview=False):
             category = e(p["category_"+lang])
             feature = p.get("featured", False)
             if feature:
-                feature_tiles = "".join(f'<span>{e(f)}</span>' for f in p["features_"+lang])
-                inner = f'<div class="flagship-copy"><span class="project-category">{c["featured"]} · {category}</span><h3>{e(p["name"])}</h3><p>{e(p[lang])}</p><span class="visit">{e(host)} <span aria-hidden="true">↗</span></span></div><div class="feature-visual" aria-hidden="true"><span class="visual-brand">OpenAA<span class="visual-dot"></span></span><div class="feature-tiles">{feature_tiles}</div></div>'
-                style = "project featured"
+                family_links = "".join(f'<a class="family-link" href="{e(link)}">{e(zh if lang=="zh" else en)}</a>' for zh,en,link in OPENAA_SITES)
+                cards += f'<article class="project featured"><div class="flagship-layout"><a class="flagship-copy" href="{e(p["url"])}" aria-label="{c["visit"]}：{e(p["name"])}"><span class="project-category">{c["featured"]} · {category}</span><h3>{e(p["name"])}</h3><p>{e(p[lang])}</p><span class="visit">{e(host)} <span aria-hidden="true">↗</span></span></a><div class="family-panel" role="group" aria-labelledby="family-title"><h4 id="family-title">{e(c["family"])}</h4><div class="family-grid">{family_links}</div></div></div></article>\n'
+                continue
             else:
                 inner = f'<div class="project-top"><span class="mark {p["color"]}" aria-hidden="true">{e(p["mark"])}</span><span class="project-category">{category}</span></div><h3>{e(p["name"])}{sub}</h3><p>{e(p[lang])}</p><span class="visit">{e(host)} <span aria-hidden="true">↗</span></span>'
                 style = "project"

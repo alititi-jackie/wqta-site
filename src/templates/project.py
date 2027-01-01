@@ -1,8 +1,8 @@
 """Project portfolio pages, with one template for all bilingual profiles."""
 from urllib.parse import urlsplit
-from src.content import ALL_PROJECTS, BY_PROJECT, OPENAA_ABOUT, project_route
+from src.content import ALL_PROJECTS, BY_PROJECT, project_route
 from src.ui.layout import layout, relative, e
-from src.ui.components import button, mark, crumbs, text_section, feature_list
+from src.ui.components import button, mark, crumbs, text_section, detailed_features
 
 def related_card(p,lang,route):
     return f'<a class="profile-card" href="{e(relative(route,project_route(p["slug"],lang)))}">{mark(p)}<div><strong>{e(p["name"][lang])}</strong><p>{e(p["summary"][lang])}</p></div><span aria-hidden="true" class="profile-next">›</span></a>'
@@ -21,11 +21,7 @@ def render_project(p,lang,preview=False):
     visit=button(tx("访问官方网站","Visit website"),p["url"],external=True,extra="official-link")
     summary=val("summary")
     mission=val("mission")
-    background=val("background")
-    if p["slug"]=="openaa":
-        # Shared public brand copy comes from the pinned UI source, not remote HTML.
-        shared=OPENAA_ABOUT[lang]
-        background=background+" "+shared["paragraphs"][0]
+    overview=[val("background")]+[x[lang] for x in p["overview_paragraphs"]]
     children=[x for x in ALL_PROJECTS if x["parent"]==p["slug"]]
     if children:
         related=children
@@ -47,10 +43,12 @@ def render_project(p,lang,preview=False):
   <div class="profile-actions">{visit}<span class="profile-host">{e(host)}</span><button class="button secondary" type="button" data-share hidden>{tx("分享项目","Share project")}</button></div>
 </section>
 <div class="profile-reading">
-{text_section(tx("建设背景与项目简介","Background and overview"),background,"overview")}
-{text_section(tx("服务对象","Who it serves"),val("audience"),"audience")}
-<section class="profile-section" id="features"><h2>{tx("核心功能","Core features")}</h2>{feature_list([x[lang] for x in p["features"]])}</section>
-{text_section(tx("长期建设方向","Development direction"),val("future"),"direction")}
+{text_section(tx("建设背景与项目简介","Background and overview"),overview,"overview")}
+{text_section(tx("项目使命与价值","Mission and value"),val("mission_detail"),"mission")}
+{text_section(tx("服务对象与使用场景","Who it serves and how"),[val("audience")]+[x[lang] for x in p["use_cases"]],"audience")}
+<section class="profile-section" id="features"><h2>{tx("核心功能","Core features")}</h2>{detailed_features(p["features"],lang)}</section>
+{text_section(tx("建设与设计理念","Design and development approach"),val("approach"),"approach")}
+{text_section(tx("长期建设方向","Development direction"),[val("future"),val("direction_detail")],"direction")}
 </div>
 <section class="profile-related"><h2>{related_title}</h2><div class="profile-grid">{related_html}</div></section>
 <div class="profile-end">{button(tx("返回全部项目","All projects"),relative(route,root)+"#projects","secondary")}{visit}</div>

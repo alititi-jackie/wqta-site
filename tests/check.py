@@ -62,7 +62,7 @@ def check(root, preview=False):
             slug=path.split("/")[-2]; p=next(p for p in ALL_PROJECTS if p["slug"]==slug)
             visits=doc.find("a",**{"class":"button primary official-link"})
             assert len(visits)==2 and all(a["href"]==p["url"] for a in visits),path
-            assert all(doc.find("section",id=id) for id in ["overview","audience","features","direction"]),path
+            assert all(doc.find("section",id=id) for id in ["overview","mission","audience","features","approach","direction"]),path
             assert len(doc.find("li"))==len(p["features"]),path
             assert doc.find("meta",name="description",content=p["summary"]["en" if lang=="en" else "zh"]),path
             assert all(not a["href"].startswith("https:") for a in doc.find("a",**{"class":"profile-card"})),path
@@ -86,7 +86,15 @@ for p in ALL_PROJECTS:
     assert p["source"].startswith("https://github.com/")
     for k in ("name","category","summary","mission","background","audience","future"):
         assert set(p[k])=={"zh","en"} and all(p[k].values()),(p["slug"],k)
-    assert len(p["features"])>=3 and all(set(f)=={"zh","en"} and all(f.values()) for f in p["features"])
+    assert len(p["features"])>=3 and all(set(f)=={"zh","en","detail"} and all(f.values()) and set(f["detail"])=={"zh","en"} and all(f["detail"].values()) for f in p["features"])
+    for key in ("mission_detail","approach","direction_detail"):
+        assert set(p[key])=={"zh","en"} and all(p[key].values())
+    for key in ("overview_paragraphs","use_cases"):
+        assert len(p[key])>=(1 if key=="overview_paragraphs" else 2) and all(set(x)=={"zh","en"} and all(x.values()) for x in p[key])
+    for lang in ("zh","en"):
+        full=[p[k][lang] for k in ("background","audience","mission_detail","approach","future","direction_detail")]+[x[lang] for k in ("overview_paragraphs","use_cases") for x in p[k]]+[f["detail"][lang] for f in p["features"]]
+        if lang=="zh": assert sum(len(x) for x in full)>=(480 if p["parent"] is None else 360),p["slug"]
+        else: assert sum(len(x.split()) for x in full)>=180,p["slug"]
     assert p["parent"] is None or p["parent"] in {p["slug"] for p in PROJECTS}
 check(ROOT/"docs")
 with TemporaryDirectory() as temp:

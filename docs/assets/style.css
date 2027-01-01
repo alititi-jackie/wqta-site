@@ -201,3 +201,17 @@ h3{font-size:25px;line-height:1.22;margin:0;letter-spacing:-.035em}
 .profile-end{gap:8px}
 .timeline li{grid-template-columns:1fr;gap:8px;padding:19px 0}
 }
+
+/* Long-form project profiles: clear reading rhythm, no additional framework. */
+.profile-section p+p{margin-top:15px}
+.feature-list-detailed{grid-template-columns:1fr;gap:12px}
+.feature-list-detailed li{padding:19px 20px 19px 36px;background:var(--soft)}
+.feature-list-detailed li::before{top:26px}
+.feature-list-detailed h3{font-size:17px;line-height:1.5;margin:0 0 7px;font-weight:700}
+.feature-list-detailed p{font-size:16px;line-height:1.75}
+@media(max-width:680px){
+.profile-section p{font-size:16px;line-height:1.8}
+.feature-list-detailed li{padding:15px 15px 15px 31px}
+.feature-list-detailed li::before{top:23px;left:14px}
+.feature-list-detailed h3{font-size:16px}
+}

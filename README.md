@@ -77,3 +77,7 @@ python tests/browser.py
 ## 公共页首高度
 - 电脑、平板及手机页首内容区统一 60px；另有原 1px 分隔线。
 - `--header-height` 与 `--anchor-gap` 统一控制公共页首及吸顶锚点偏移，定位预留 72px。保留 Logo、导航字号、间距及吸顶行为。
+
+### Domain inventory (2027-01-01)
+
+The owner-approved 22 groups / 31 names are recorded in `src/domain-inventory.json`. Update the matching OpenAA Domains inventory together; the catalog checks enforce group order and exact names.

@@ -109,7 +109,7 @@ try:
         for width,height in [(320,800),(390,844),(768,1024),(1280,900),(1440,900)]:
             page=browser.new_page(viewport={"width":width,"height":height},device_scale_factor=1,reduced_motion="reduce")
             errors=[];page.on("pageerror",lambda err: errors.append(str(err)))
-            for route,label in [("/","zh"),("/en/","en"),("/privacy/","privacy-zh"),("/en/privacy/","privacy-en"),("/not-a-page/","404"),("/domain/","domains-zh"),("/en/domain/","domains-en"),("/domain/jozl.html","domain-jozl"),("/domain/openaa.html","domain-openaa"),("/domain/18hub-vip.html","domain-18hub"),("/projects/openaa/","project-openaa-zh"),("/en/projects/openaa/","project-openaa-en"),("/projects/fengshizupu/","project-feng"),("/en/projects/hello-new-york/","project-ny-en"),("/about/","about-zh"),("/en/about/","about-en"),("/history/","history-zh"),("/en/history/","history-en")]:
+            for route,label in [("/","zh"),("/en/","en"),("/privacy/","privacy-zh"),("/en/privacy/","privacy-en"),("/not-a-page/","404"),("/domain/","domains-zh"),("/en/domain/","domains-en"),("/domain/jozl.html","domain-jozl"),("/domain/openaa.html","domain-openaa"),("/domain/yigoto.html","domain-yigoto"),("/projects/openaa/","project-openaa-zh"),("/en/projects/openaa/","project-openaa-en"),("/projects/fengshizupu/","project-feng"),("/en/projects/hello-new-york/","project-ny-en"),("/about/","about-zh"),("/en/about/","about-en"),("/history/","history-zh"),("/en/history/","history-en")]:
                 response=page.goto(base+route);assert response.status==(404 if label=="404" else 200)
                 assert page.locator("h1").is_visible()
                 year=page.evaluate("new Date().getFullYear()")
@@ -159,14 +159,14 @@ try:
                     page.goto(base+route)
                     assert page.locator(".email").get_attribute("href")=="mailto:323748@gmail.com"
                 if label.startswith("domains-"):
-                    assert page.locator(".catalog-card:visible").count()==23
+                    assert page.locator(".catalog-card:visible").count()==22
                     page.locator("#domain-search").fill("openaa")
-                    assert 0<page.locator(".catalog-card:visible").count()<23
+                    assert 0<page.locator(".catalog-card:visible").count()<22
                     page.locator("#domain-search").fill("")
                     page.locator("[data-filter=shopping]").click()
-                    assert 0<page.locator(".catalog-card:visible").count()<23
+                    assert 0<page.locator(".catalog-card:visible").count()<22
                     page.locator("[data-filter=all]").click()
-                    assert page.locator(".catalog-card:visible").count()==23
+                    assert page.locator(".catalog-card:visible").count()==22
                 page.screenshot(path=str(results/f"{label}-{width}.png"),full_page=True)
             # Every project is checked on narrow mobile and desktop; representative pages have screenshots above.
             if width in (320,1440):

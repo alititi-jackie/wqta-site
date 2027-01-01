@@ -9,32 +9,34 @@ WECHAT = "hola24"
 LIVE_DOMAINS = {"openaa":"https://openaa.com/","onegobuy":"https://onegobuy.com/","numbermobi":"https://number.openaa.com/","opendtv":"https://opendtv.com/","elale":"https://elale.com/"}
 
 DATA=json.loads(Path(__file__).with_name("legacy-domains.json").read_text(encoding="utf-8"))
+INVENTORY=json.loads(Path(__file__).with_name("domain-inventory.json").read_text(encoding="utf-8"))
+assert [(d["slug"],d["name"].split(" / ")) for d in DATA]==[(d["slug"],d["domains"]) for d in INVENTORY]
 BY_SLUG={d["slug"]:d for d in DATA}
 CATS=[("all","全部"),("brand","品牌型"),("chinese","华人生活"),("shopping","购物电商"),("media","内容媒体"),("pinyin","拼音中文"),("investment","投资收藏")]
 EN_SUMMARIES={
+"openomg":"Media, entertainment and surprising discoveries.",
+"hellonewyork":"New York community, local guides and cultural resources.",
+"yigoto":"Navigation, discovery and convenient digital services.",
+"mockdmvtest":"U.S. driving knowledge and practice tests.",
+"toolku":"Useful online tools and digital resources.",
+
 "jozl":"Short brand domain pair with potential for personal projects, technology and an international brand.",
 "openaa":"A platform-oriented brand family for community services, practical tools and Chinese-American resources.",
 "meihuaren":"A direct name for Chinese-American community and local information projects.",
 "numbermobi":"Mobile number and telecom-oriented domain pair.",
 "elale":"Consumer, fashion, beauty and lifestyle brand domain pair.",
 "onegobuy":"Shopping, product discovery and e-commerce.",
-"supergobuy":"Shopping, deals and cross-border commerce.",
 "bobaup":"Boba, tea drinks and youth-oriented beverage brands.",
-"jmtea":"Tea, tea culture and beverage commerce.",
 "foxtoday":"News, media and topical content.",
 "opendtv":"Video, television and audiovisual discovery.",
-"joyhush":"Calm, lifestyle, wellness and community content.",
 "helloku":"A friendly brand for digital tools and online communities.",
 "helloas":"Online services, assistants, learning and digital tools.",
-"seekroam":"Travel discovery, exploration and destination guides.",
 "69nav":"Directory, navigation and resource discovery.",
 "fengshizupu":"Feng family genealogy and cultural heritage.",
 "chinabsr":"Organization, research and community projects.",
 "luckynumberusa":"Memorable U.S. phone numbers and related services.",
 "amani-love":"Relationships, gifts and lifestyle branding.",
 "asa-vip":"Short three-letter domain for premium or member-focused branding.",
-"18hot-vip":"Trending content, rankings and entertainment.",
-"18hub-vip":"Resource aggregation, community hubs and membership projects.",
 }
 def e(s):return escape(s,quote=True)
 def page(title,description,route,main,preview=False,lang="zh",alternate=None,script=False):

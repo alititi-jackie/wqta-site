@@ -6,7 +6,7 @@ from urllib.parse import urlsplit, unquote
 import sys, xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from build import build
-from src.content import DOMAIN, EMAIL, PROJECTS, OPENAA_SITES, ASSET_DOMAINS, DOMAIN_GALLERY
+from src.content import DOMAIN, EMAIL, COPYRIGHT, PROJECTS, OPENAA_SITES, ASSET_DOMAINS, DOMAIN_GALLERY
 from src.catalog import DATA
 class HTML(HTMLParser):
     def __init__(self, text):
@@ -22,7 +22,8 @@ class HTML(HTMLParser):
 def check(root, preview=False):
     pages=["index.html","en/index.html","privacy/index.html","en/privacy/index.html","404.html","domain/index.html","en/domain/index.html"]+["domain/"+d["slug"]+".html" for d in DATA]
     for path in pages:
-        page=root/path; doc=HTML(page.read_text()); assert len(doc.find("h1"))==1, path
+        page=root/path; html=page.read_text(); doc=HTML(html); assert len(doc.find("h1"))==1, path
+        assert html.count(COPYRIGHT)==1 and len(doc.find("span",id="copyright-year"))==1, path
         ids=[a["id"] for _,a in doc.tags if "id" in a];assert len(ids)==len(set(ids)),path
         lang="en" if path.startswith("en/") else "zh-CN"; assert doc.find("html",lang=lang),path
         robots=doc.find("meta",name="robots")[0]["content"]

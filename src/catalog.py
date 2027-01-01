@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from html import escape
 from urllib.parse import quote
-from src.content import DOMAIN, EMAIL
+from src.content import DOMAIN, EMAIL, COPYRIGHT
 WECHAT = "hola24"
 LIVE_DOMAINS = {"openaa":"https://openaa.com/","onegobuy":"https://onegobuy.com/","numbermobi":"https://number.openaa.com/","opendtv":"https://opendtv.com/"}
 
@@ -46,7 +46,7 @@ def page(title,description,route,main,preview=False,lang="zh",alternate=None,scr
     robots="noindex, nofollow" if preview else "index, follow"
     langlink=(f'<a class="lang" href="{alternate}" hreflang="{"zh-CN" if en else "en"}">{"中文" if en else "EN"}</a>' if alternate else '<a class="lang" href="../en/domain/" hreflang="en">EN</a>')
     nav=f'<header class="top"><div class="wrap top-inner"><a class="logo" href="{prefix}{"en/" if en else ""}" aria-label="WQTA.COM">WQTA<span class="dot" aria-hidden="true"></span><span class="com">COM</span></a><nav aria-label="{"Navigation" if en else "主导航"}"><a href="{prefix}{"en/" if en else ""}">{"Home" if en else "首页"}</a><a href="./">{"Domains" if en else "全部域名"}</a><a href="{prefix}{"en/" if en else ""}#contact">{"Contact" if en else "联系"}</a>{langlink}</nav></div></header>'
-    footer=f'<footer class="footer"><div class="wrap footer-inner"><span>© WQTA.COM</span><div class="links"><a href="{prefix}{"en/" if en else ""}">{"Home" if en else "首页"}</a><a href="https://openaa.com/">OpenAA</a><a href="https://go.openaa.com/">OpenAA Go</a><a href="{prefix}{"en/" if en else ""}privacy/">{"Privacy policy" if en else "隐私政策"}</a></div></div></footer>'
+    footer=f'<footer class="footer"><div class="wrap footer-inner">{COPYRIGHT}<div class="links"><a href="{prefix}{"en/" if en else ""}">{"Home" if en else "首页"}</a><a href="https://openaa.com/">OpenAA</a><a href="https://go.openaa.com/">OpenAA Go</a><a href="{prefix}{"en/" if en else ""}privacy/">{"Privacy policy" if en else "隐私政策"}</a></div></div></footer>'
     return f"""<!doctype html><html lang="{'en' if en else 'zh-CN'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="robots" content="{robots}">

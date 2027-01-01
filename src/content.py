@@ -1,5 +1,10 @@
 DOMAIN = "https://wqta.com"
 EMAIL = "323748@gmail.com"
+# One copyright line for all pages, with a static fallback when JavaScript is disabled.
+COPYRIGHT = (
+    '<span>© <span id="copyright-year">2027</span> WQTA.COM. All rights reserved.</span>'
+    '<script>document.getElementById("copyright-year").textContent=new Date().getFullYear();</script>'
+)
 # OpenAA UI sites.json is the authoritative public family-menu list.
 # Keep this build-time snapshot in its original order; no runtime cross-site dependency.
 OPENAA_SITES = [

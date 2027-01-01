@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 from shutil import copyfile
 from urllib.parse import urlparse
-from src.content import DOMAIN, EMAIL, PROJECTS, DIRECTIONS, ASSET_DOMAINS, DOMAIN_GALLERY, COPY, OPENAA_SITES
+from src.content import DOMAIN, EMAIL, COPYRIGHT, PROJECTS, DIRECTIONS, ASSET_DOMAINS, DOMAIN_GALLERY, COPY, OPENAA_SITES
 from src.catalog import build_catalog, DATA
 
 ROOT = Path(__file__).resolve().parent
@@ -81,7 +81,7 @@ def render(lang, kind, preview=False):
 <a href="{home if kind != 'home' else ''}#projects">{c['projectnav']}</a><a class="nav-brands" href="{home if kind != 'home' else ''}#brands">{c['brandnav']}</a><a href="{home if kind != 'home' else ''}#about">{c['aboutnav']}</a><a href="{home if kind != 'home' else ''}#contact">{c['contact']}</a>
 <a class="lang" href="{alt}" hreflang="{COPY[other]['lang']}" lang="{COPY[other]['lang']}" aria-label="{'English' if lang == 'zh' else '简体中文'}">{'EN' if lang == 'zh' else '中文'}</a>
 </nav></div></header>"""
-    footer = f"""<footer class="footer"><div class="wrap footer-inner"><span>© WQTA.COM</span><div class="links">
+    footer = f"""<footer class="footer"><div class="wrap footer-inner">{COPYRIGHT}<div class="links">
 <a href="{home}#projects">{c['projectnav']}</a><a href="{home}#brands">{c['brandnav']}</a><a href="{home}#about">{c['aboutnav']}</a><a href="{home}#contact">{c['contact']}</a><a href="https://go.openaa.com/">OpenAA Go</a><a href="{priv}">{c['privacy']}</a>
 </div></div></footer>"""
     if missing:

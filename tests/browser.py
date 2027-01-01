@@ -1,5 +1,6 @@
 """Real Chromium checks at the required viewport widths; screenshots for review."""
 from pathlib import Path
+from datetime import datetime
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
@@ -27,6 +28,8 @@ try:
             for route,label in [("/","zh"),("/en/","en"),("/privacy/","privacy-zh"),("/en/privacy/","privacy-en"),("/not-a-page/","404"),("/domain/","domains-zh"),("/en/domain/","domains-en"),("/domain/jozl.html","domain-jozl"),("/domain/openaa.html","domain-openaa"),("/domain/18hub-vip.html","domain-18hub")]:
                 response=page.goto(base+route);assert response.status==(404 if label=="404" else 200)
                 assert page.locator("h1").is_visible()
+                year=page.evaluate("new Date().getFullYear()")
+                assert page.locator(".footer-inner > span").inner_text()==f"© {year} WQTA.COM. All rights reserved."
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(width,route,"overflow")
                 assert page.locator("nav").is_visible()
                 for a in page.locator("nav a:visible").all():
@@ -76,6 +79,11 @@ try:
                 page.screenshot(path=str(results/f"{label}-{width}.png"),full_page=True)
             assert not errors,errors
             page.close()
+        page=browser.new_page(viewport={"width":320,"height":800})
+        page.clock.set_fixed_time(datetime(2030,6,1))
+        page.goto(base+"/")
+        assert page.locator(".footer-inner > span").inner_text()=="© 2030 WQTA.COM. All rights reserved."
+        page.close()
         browser.close()
     print("PASS: Chromium 5 viewport widths × 10 pages, navigation, language switch, overflow, 404, email and screenshots")
 finally:

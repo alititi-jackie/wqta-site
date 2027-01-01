@@ -69,7 +69,7 @@ h3{font-size:25px;line-height:1.22;margin:0;letter-spacing:-.035em}
 .about-section{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .section-label{color:var(--blue-dark);font-size:13px;font-weight:700;margin:0 0 14px}
 .about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:65px;align-items:start}
-.about-grid h2{max-width:450px}
+.about-grid h2{max-width:450px;text-wrap:balance}
 .about-body{font-size:19px;color:var(--muted);margin:25px 0 0;line-height:1.85}
 .focus-title{font-size:18px;font-weight:700;margin:37px 0 16px}
 .focus-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}

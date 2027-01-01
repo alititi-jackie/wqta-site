@@ -6,7 +6,8 @@ from html import escape
 from pathlib import Path
 from shutil import copyfile
 from urllib.parse import urlparse
-from src.content import DOMAIN, EMAIL, PROJECTS, DIRECTIONS, COPY
+from src.content import DOMAIN, EMAIL, PROJECTS, DIRECTIONS, DOMAINS, COPY
+from src.catalog import build_catalog, DATA
 
 ROOT = Path(__file__).resolve().parent
 PATHS = {"zh": "", "en": "en/"}
@@ -75,13 +76,13 @@ def render(lang, kind, preview=False):
             head += '<script type="application/ld+json">' + json.dumps(structured,ensure_ascii=False).replace("<","\\u003c") + '</script>\n'
     nav = f"""<a class="skip" href="#main">{c['skip']}</a>
 <header class="top"><div class="wrap top-inner">
-<a class="logo" href="{home}" aria-label="WQTA.COM">{logo()}</a>
+<a class="logo" href="{home}" aria-label="WQTA.COM">{logo()}<span class="com">COM</span></a>
 <nav aria-label="{'主导航' if lang == 'zh' else 'Main navigation'}">
-<a href="{home if kind != 'home' else ''}#projects">{c['projectnav']}</a><a href="{home if kind != 'home' else ''}#about">{c['aboutnav']}</a><a href="{home if kind != 'home' else ''}#contact">{c['contact']}</a>
+<a href="{home if kind != 'home' else ''}#projects">{c['projectnav']}</a><a class="nav-brands" href="{home if kind != 'home' else ''}#brands">{c['brandnav']}</a><a href="{home if kind != 'home' else ''}#about">{c['aboutnav']}</a><a href="{home if kind != 'home' else ''}#contact">{c['contact']}</a>
 <a class="lang" href="{alt}" hreflang="{COPY[other]['lang']}" lang="{COPY[other]['lang']}" aria-label="{'English' if lang == 'zh' else '简体中文'}">{'EN' if lang == 'zh' else '中文'}</a>
 </nav></div></header>"""
     footer = f"""<footer class="footer"><div class="wrap footer-inner"><span>© WQTA.COM</span><div class="links">
-<a href="{home}#about">{c['aboutnav']}</a><a href="{home}#contact">{c['contact']}</a><a href="{priv}">{c['privacy']}</a>
+<a href="{home}#projects">{c['projectnav']}</a><a href="{home}#brands">{c['brandnav']}</a><a href="{home}#about">{c['aboutnav']}</a><a href="{home}#contact">{c['contact']}</a><a href="https://go.openaa.com/">OpenAA Go</a><a href="{priv}">{c['privacy']}</a>
 </div></div></footer>"""
     if missing:
         main = f'<main id="main" class="wrap article"><p class="eyebrow">404</p><h1>{c["missing"]} / Page not found</h1><p>{c["missingbody"]} This page may have moved or no longer exist.</p><div class="actions"><a class="button primary" href="/">{c["home"]}</a><a class="button secondary" href="/en/">English home</a></div></main>'
@@ -97,19 +98,32 @@ def render(lang, kind, preview=False):
         for p in PROJECTS:
             host = urlparse(p["url"]).netloc
             sub = f'<span class="sub">{e(p["sub"])}</span>' if p.get("sub") else ""
-            cards += f'<article class="project"><div class="project-top"><span class="mark {p["color"]}" aria-hidden="true">{e(p["mark"])}</span><h3>{e(p["name"])}{sub}</h3></div><p>{e(p[lang])}</p><a class="visit" href="{e(p["url"])}" aria-label="{c["visit"]}：{e(p["name"])}"><span>{c["visit"]} <span aria-hidden="true">↗</span></span><small>{e(host)}</small></a></article>\n'
-        focus = "".join(f'<article class="focus">{icon(key)}<h3>{e(name)}</h3><p>{e(zh if lang=="zh" else en)}</p></article>' for key,name,zh,en in DIRECTIONS)
+            category = e(p["category_"+lang])
+            feature = p.get("featured", False)
+            if feature:
+                feature_tiles = "".join(f'<span>{e(f)}</span>' for f in p["features_"+lang])
+                inner = f'<div class="flagship-copy"><span class="project-category">{c["featured"]} · {category}</span><h3>{e(p["name"])}</h3><p>{e(p[lang])}</p><span class="visit">{e(host)} <span aria-hidden="true">↗</span></span></div><div class="feature-visual" aria-hidden="true"><span class="visual-brand">OpenAA<span class="visual-dot"></span></span><div class="feature-tiles">{feature_tiles}</div></div>'
+                style = "project featured"
+            else:
+                inner = f'<div class="project-top"><span class="mark {p["color"]}" aria-hidden="true">{e(p["mark"])}</span><span class="project-category">{category}</span></div><h3>{e(p["name"])}{sub}</h3><p>{e(p[lang])}</p><span class="visit">{e(host)} <span aria-hidden="true">↗</span></span>'
+                style = "project"
+            cards += f'<article class="{style}"><a class="project-link" href="{e(p["url"])}" aria-label="{c["visit"]}：{e(p["name"])}">{inner}</a></article>\n'
+        focus = "".join(f'<article class="focus">{icon(key)}<div><h3>{e(name)}</h3><p>{e(zh if lang=="zh" else en)}</p></div></article>' for key,name,zh,en in DIRECTIONS)
+        domains = "".join(f'<a class="domain" href="{e(link)}"><span><strong>{e(name)}</strong><small>{e(zh if lang == "zh" else en)}</small></span><span class="domain-arrow" aria-hidden="true">↗</span></a>' for name,link,zh,en in DOMAINS)
         translation = f'<p class="translation">{c["tagline"]}</p>' if c["tagline"] else ""
         main = f"""<main id="main">
-<section class="wrap hero" aria-labelledby="hero-title"><div>
-<p class="eyebrow">INDEPENDENT DIGITAL BUILDER</p><h1 class="wordmark" id="hero-title" aria-label="WQTA">{logo()}</h1>
-<p class="hero-line" lang="en">Work Quietly, Think Ahead.</p>{translation}
-<p class="intro">{c["intro"]}</p><div class="actions"><a class="button primary" href="#projects">{c["explore"]}</a><a class="button secondary" href="#about">{c["learn"]}</a></div>
-</div><img class="hero-graphic" src="{prefix}assets/graphic.svg" width="440" height="350" alt="" aria-hidden="true"></section>
-<section class="section soft" id="projects" aria-labelledby="project-title"><div class="wrap"><h2 id="project-title">{c["projects"]}</h2><div class="projects">{cards}</div></div></section>
-<section class="section" aria-labelledby="focus-title"><div class="wrap"><h2 id="focus-title">{c["directions"]}</h2><div class="focus-grid">{focus}</div></div></section>
-<section class="section" id="about"><div class="wrap about-grid"><h2>{c["about"]}</h2><p>{c["aboutbody"]}</p></div></section>
-<section class="section soft" id="contact"><div class="wrap contact-box"><div><h2>{c["contact"]}</h2><p>{c["contactbody"]}</p></div><a class="button primary email" href="mailto:{EMAIL}">{EMAIL}</a></div></section>
+<section class="hero-section"><div class="wrap hero" aria-labelledby="hero-title">
+<div class="hero-copy"><p class="eyebrow"><span class="eyebrow-rule"></span>INDEPENDENT DIGITAL BUILDER</p><h1 class="wordmark" id="hero-title" aria-label="WQTA">{logo()}</h1>
+<p class="hero-line" lang="en">Work Quietly,<br>Think Ahead.</p>{translation}
+<p class="intro">{c["intro"]}</p><div class="actions"><a class="button primary" href="#projects">{c["explore"]}<span aria-hidden="true">↓</span></a><a class="button secondary" href="#about">{c["learn"]}</a></div></div>
+<div class="brand-art" aria-hidden="true"><div class="art-grid"><div><span>W</span><small>WORK</small></div><div><span>Q</span><small>QUIETLY</small></div><div><span>T</span><small>THINK</small></div><div class="accent-cell"><span>A<span class="art-dot"></span></span><small>AHEAD</small></div></div></div>
+</div></section>
+<section class="section" id="projects" aria-labelledby="project-title"><div class="wrap"><div class="section-heading"><h2 id="project-title">{c["projects"]}</h2><p>{c["projectintro"]}</p></div><div class="projects">{cards}</div></div></section>
+<section class="section about-section" id="about"><div class="wrap">
+<div class="about-grid"><div><p class="section-label">{c["about"]}</p><h2>{c["abouttitle"]}</h2></div><p class="about-body">{c["aboutbody"]}</p></div>
+<h3 class="focus-title">{c["directions"]}</h3><div class="focus-grid">{focus}</div></div></section>
+<section class="section" id="brands" aria-labelledby="brands-title"><div class="wrap"><div class="section-heading"><h2 id="brands-title">{c["brands"]}</h2><p>{c["brandintro"]}</p></div><div class="domain-grid">{domains}</div><a class="more-link" href="domain/">{c["moredomains"]} <span aria-hidden="true">↗</span></a></div></section>
+<section class="contact-section" id="contact"><div class="wrap contact-box"><div><p class="section-label">{c["contact"]}</p><h2>{c["contacttitle"]}</h2><p>{c["contactbody"]}</p></div><a class="button email" href="mailto:{EMAIL}">{EMAIL}<span aria-hidden="true">↗</span></a></div></section>
 </main>"""
     return head + '</head>\n<body>\n' + nav + '\n' + main + '\n' + footer + '\n</body>\n</html>\n'
 
@@ -122,14 +136,18 @@ def build(out, preview=False):
             target.write_text(render(lang,kind,preview),encoding="utf-8")
     (out/"404.html").write_text(render("zh","404",preview),encoding="utf-8")
     assets = out/"assets"; assets.mkdir(exist_ok=True)
-    for name in ["style.css","graphic.svg","favicon.svg","share.png"]:
+    for name in ["style.css","favicon.svg","share.png","catalog.js"]:
         copyfile(ROOT/"src"/name,assets/name)
+    (assets/"graphic.svg").unlink(missing_ok=True)
+    build_catalog(out,preview)
     (out/".nojekyll").write_text("")
     (out/"robots.txt").write_text("User-agent: *\nDisallow: /\n" if preview else f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     for kind in ["home","privacy"]:
         for lang in PATHS:
             sitemap += f'  <url><loc>{url(lang,kind)}</loc>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{url(l,kind)}"/>' for code,l in [('zh-CN','zh'),('en','en'),('x-default','zh')]) + '</url>\n'
+    for path in ['domain/','en/domain/'] + ['domain/'+d['slug']+'.html' for d in DATA]:
+        sitemap += f'  <url><loc>{DOMAIN}/{path}</loc></url>\n'
     (out/"sitemap.xml").write_text(sitemap+'</urlset>\n')
 if __name__ == "__main__":
     p=argparse.ArgumentParser()

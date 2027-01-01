@@ -7,13 +7,14 @@ import sys, xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from build import build
 from src.content import DOMAIN, EMAIL, PROJECTS
+from src.catalog import DATA
 class HTML(HTMLParser):
     def __init__(self, text):
         super().__init__(); self.tags=[];self.feed(text)
     def handle_starttag(self, tag, attrs): self.tags.append((tag,dict(attrs)))
     def find(self, tag, **attrs): return [a for t,a in self.tags if t==tag and all(a.get(k)==v for k,v in attrs.items())]
 def check(root, preview=False):
-    pages=["index.html","en/index.html","privacy/index.html","en/privacy/index.html","404.html"]
+    pages=["index.html","en/index.html","privacy/index.html","en/privacy/index.html","404.html","domain/index.html","en/domain/index.html"]+["domain/"+d["slug"]+".html" for d in DATA]
     for path in pages:
         page=root/path; doc=HTML(page.read_text()); assert len(doc.find("h1"))==1, path
         ids=[a["id"] for _,a in doc.tags if "id" in a];assert len(ids)==len(set(ids)),path
@@ -23,7 +24,8 @@ def check(root, preview=False):
         if path!="404.html":
             loc=DOMAIN+"/"+path.removesuffix("index.html")
             assert doc.find("link",rel="canonical",href=loc)
-            assert {a["hreflang"] for a in doc.find("link",rel="alternate")}=={"zh-CN","en","x-default"}
+            if not (path.startswith("domain/") and path!="domain/index.html"):
+                assert {a["hreflang"] for a in doc.find("link",rel="alternate")}=={"zh-CN","en","x-default"}
             assert doc.find("meta",property="og:url",content=loc)
             assert doc.find("meta",property="og:image",content=DOMAIN+"/assets/share.png")
         for tag,a in doc.tags:
@@ -38,12 +40,17 @@ def check(root, preview=False):
         if path in ("index.html","en/index.html"):
             assert all(doc.find("a",href=p["url"]) for p in PROJECTS)
             assert doc.find("a",href="mailto:"+EMAIL)
-            assert len([a for t,a in doc.tags if t=="article" and a.get("class")=="project"])==4
+            assert any(a.get("id")=="brands" for _,a in doc.tags)
+            assert len([a for t,a in doc.tags if t=="article" and "featured" in a.get("class","").split()])==1
+            assert len([a for t,a in doc.tags if t=="article" and "project" in a.get("class","").split()])==4
     assert (root/"assets/share.png").read_bytes()[:8]==b"\x89PNG\r\n\x1a\n"
     assert (root/".nojekyll").is_file()
     ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls={x.text for x in ET.parse(root/"sitemap.xml").findall("s:url/s:loc",ns)}
-    assert urls=={DOMAIN+"/",DOMAIN+"/en/",DOMAIN+"/privacy/",DOMAIN+"/en/privacy/"}
+    assert urls=={DOMAIN+"/",DOMAIN+"/en/",DOMAIN+"/privacy/",DOMAIN+"/en/privacy/",DOMAIN+"/domain/",DOMAIN+"/en/domain/"}|{DOMAIN+"/domain/"+d["slug"]+".html" for d in DATA}
+    assert len(DATA)==23 and len({d["slug"] for d in DATA})==23
+    for path in ("domain/index.html","en/domain/index.html"):
+        doc=HTML((root/path).read_text()); assert len([a for t,a in doc.tags if t=="article" and a.get("class")=="catalog-card"])==23
     assert ("Disallow: /" in (root/"robots.txt").read_text())==preview
 
 check(ROOT/"docs")
@@ -57,4 +64,4 @@ with TemporaryDirectory() as temp:
         assert cname.decode("utf-8").strip()==urlsplit(DOMAIN).hostname,"Unexpected Pages custom domain"
     assert generated==committed,"Run python build.py and commit generated docs/"
     pre=Path(temp)/"preview";build(pre,True);check(pre,True)
-print("PASS: all 5 pages, local links/anchors, language, SEO, privacy, assets, sitemap, preview noindex, reproducible build")
+print("PASS: all 30 pages including 23 legacy domain detail pages, local links/anchors, language, SEO, privacy, assets, sitemap, preview noindex, reproducible build")

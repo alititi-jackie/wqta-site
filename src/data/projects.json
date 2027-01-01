@@ -21,8 +21,8 @@
       "en": "Make life in the United States easier for Chinese-speaking communities."
     },
     "background": {
-      "zh": "在美国生活，找工作、找房、办事和获取中文信息经常需要在不同平台之间切换。OpenAA 将社区信息与生活服务组织在同一品牌下，主站专注生活信息及用户服务，系列网站各有专长。",
-      "en": "Finding jobs, housing and Chinese-language resources often requires switching between services. OpenAA organizes community information and practical resources under one brand, with a dedicated main platform and specialized websites."
+      "zh": "OpenAA 的出发点是把分散的生活信息变成容易找到、容易理解、能够进一步采取行动的资源。不论是刚到美国想了解生活流程，还是已经在当地工作多年、需要寻找房源或服务，网站都希望成为日常生活中可以反复使用的入口。",
+      "en": "OpenAA starts with a practical question: how can scattered information become something people can find, understand and act on? Whether someone has just arrived in the United States or has lived and worked there for years, the goal is to offer a resource worth returning to for everyday decisions."
     },
     "audience": {
       "zh": "在美国生活、工作、学习的华人，初期以纽约及周边地区为重点。",
@@ -31,15 +31,27 @@
     "features": [
       {
         "zh": "招聘求职、房屋租售、二手交易及本地服务信息",
-        "en": "Job, housing, secondhand and local service listings"
+        "en": "Job, housing, secondhand and local service listings",
+        "detail": {
+          "zh": "按真实生活需求划分信息，帮助用户找到相关发布内容，并了解进一步联系的方式。",
+          "en": "Organizes listings around practical needs and helps people find relevant posts and understand how to follow up."
+        }
       },
       {
         "zh": "新闻、站内搜索、公开导航及个人发布与收藏",
-        "en": "News, site search, directories, user listings and bookmarks"
+        "en": "News, site search, directories, user listings and bookmarks",
+        "detail": {
+          "zh": "将日常浏览、信息发现以及个人管理集中在主站，同时让专项站点承担更具体的任务。",
+          "en": "Combines everyday discovery and personal listing management on the main site while leaving specialized tasks to dedicated sites."
+        }
       },
       {
         "zh": "连接英语、驾考、生活指南及工具等专门站点",
-        "en": "Connected websites for English, driving tests, guides and utilities"
+        "en": "Connected websites for English, driving tests, guides and utilities",
+        "detail": {
+          "zh": "让一次查询自然延伸到下一步行动，例如从办事介绍进入地图、学习或计算工具。",
+          "en": "Connects a question to a useful next step, such as moving from a guide to a map, learning resource or calculator."
+        }
       }
     ],
     "future": {
@@ -48,7 +60,39 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/openaa/plan.md",
     "parent": null,
-    "featured": true
+    "featured": true,
+    "overview_paragraphs": [
+      {
+        "zh": "主站负责社区信息的发布、查询和用户服务；Go 组织搜索和生活攻略，Nav 负责网址与地址，EN 和 DMV 提供专项学习，Tools 与 Box 负责不同类型的工具。各站不是简单堆积链接，而是围绕同一用户群建立相互补充的服务体系。",
+        "en": "The main site handles community listings and user services. Go organizes search and practical guides; Nav curates websites and addresses; EN and DMV support specialized learning; Tools and Box cover different kinds of utilities. Each service has a distinct role in a connected ecosystem rather than a collection of miscellaneous links."
+      },
+      {
+        "zh": "现阶段以纽约及周边的实际生活需求为重点，长期目标是逐步覆盖美国各州及华盛顿特区。地区信息与全国通用内容分开管理，不把只适用于纽约的资料误当成全美通用规则。",
+        "en": "The initial regional focus is New York and its surroundings, with a longer-term ambition to extend coverage to all states and Washington, D.C. Regional information is distinguished from nationwide resources so that local rules are not presented as universally applicable."
+      }
+    ],
+    "mission_detail": {
+      "zh": "让语言和信息分散不再成为办事的额外障碍。OpenAA 看重信息的可用性、清晰程度和来源，而不仅仅是收录数量。",
+      "en": "Reduce the extra friction caused by language barriers and fragmented information. OpenAA values usability, clarity and trustworthy sources over the sheer volume of listings."
+    },
+    "use_cases": [
+      {
+        "zh": "刚到纽约，可以从生活指南了解基本办事流程，再到导航查找机构地址，到 EN 学习现场沟通用语。",
+        "en": "A newcomer to New York can read a practical guide, find an agency address in Nav, and use EN to prepare for a conversation."
+      },
+      {
+        "zh": "寻找工作或住房时，可以从主站浏览分类信息；遇到工资、交通或证件方面的问题，再使用专项工具和指南。",
+        "en": "Someone looking for work or housing can browse community listings, then consult focused tools and guides for wages, travel or documentation."
+      }
+    ],
+    "approach": {
+      "zh": "OpenAA 主站独立维护业务、账号、数据和界面；系列子站按职责采用共享公共组件，保留各自的专用功能。公共导航帮助用户在同一品牌体系中自然切换，避免重复维护同一份内容。",
+      "en": "The main platform maintains its own services, accounts, data and interface. Its specialized sites reuse shared components where appropriate while retaining their individual functionality. Common navigation connects these services without duplicating content across them."
+    },
+    "direction_detail": {
+      "zh": "优先完善纽约资料、搜索和跨站互链，再根据真实需求拓展地区；持续核对来源、减少过期入口，并使手机端操作更直接。长期目标不等于目前已经实现全国覆盖。",
+      "en": "Priorities include improving New York resources, search and related links before expanding region by region, checking sources, removing outdated entries and simplifying mobile interactions. Nationwide coverage remains a goal rather than a claim of current completeness."
+    }
   },
   {
     "slug": "fengshizupu",
@@ -72,8 +116,8 @@
       "en": "Preserve family history and cultural memory, with traceable roots and sources."
     },
     "background": {
-      "zh": "族谱原书年代久远，查找与阅读不便。以数字化影印、分地区目录和统一检索提高资料可发现性，保留原谱出处。多个资料仓库服务于一个品牌，而非五个独立品牌。",
-      "en": "Historic genealogies can be difficult to locate and read. Digital facsimiles, regional catalogs and unified search make records easier to discover while preserving provenance. Several archives serve one brand."
+      "zh": "家谱不只是姓名和世代的记录，也是迁徙、村落发展、地方习俗和家庭记忆的载体。纸本族谱往往分散在不同家庭、图书馆及收藏机构，保存条件、阅读方式和目录完整程度也不相同。数字化的意义在于提高资料的可发现性，并让原始记录能够被后人反复查阅。",
+      "en": "Genealogies record more than names and generations: they preserve migration, villages, customs and family memory. Printed volumes may be scattered among households, libraries and collections, with varying access and catalog quality. Digitization makes these records easier to discover and revisit."
     },
     "audience": {
       "zh": "冯氏宗亲、寻根人士、地方文化及家族史研究者。",
@@ -82,15 +126,27 @@
     "features": [
       {
         "zh": "全国族谱目录、宗亲资讯及寻根指南",
-        "en": "National genealogy directory, family news and research guides"
+        "en": "National genealogy directory, family news and research guides",
+        "detail": {
+          "zh": "将各地分散的资料组织成可浏览的目录，并提供寻根和阅读的起点。",
+          "en": "Creates a browsable catalog of dispersed records and a starting point for family research."
+        }
       },
       {
         "zh": "恩平原谱影印及新版人物资料检索",
-        "en": "Enping facsimiles and indexed newer genealogy records"
+        "en": "Enping facsimiles and indexed newer genealogy records",
+        "detail": {
+          "zh": "将重修原谱和后续增修资料分开组织，支持从地区及房支进入原书。",
+          "en": "Keeps original editions and subsequent additions distinct, with regional and branch-level access to source material."
+        }
       },
       {
         "zh": "收藏站分册阅读、翻页、放大与下载入口",
-        "en": "Volume-based reading, page navigation, zoom and download access"
+        "en": "Volume-based reading, page navigation, zoom and download access",
+        "detail": {
+          "zh": "以分册影印阅读为主，保留书目及来源信息，便于持续核对。",
+          "en": "Focuses on volume-based facsimile reading with bibliographic and source information for verification."
+        }
       }
     ],
     "future": {
@@ -99,7 +155,39 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/fengshizupu/plan.md",
     "parent": null,
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "冯氏族谱采用一个品牌与统一入口，分别组织收藏型资料和地区型资料。收藏站保存书册影印，地区站在资料条件允许时组织村庄、房支、人物及世系等结构化信息；两者相互补充，不以转录代替原书。",
+        "en": "Feng Genealogy uses a single brand and entry point for two kinds of material. Collection sites preserve facsimiles; regional sites organize villages, family branches, people and relationships where the evidence permits. The two approaches complement each other without replacing the original record."
+      },
+      {
+        "zh": "寻找祖籍或核对某一代人的姓名时，关键不只是得到检索结果，还要知道资料属于哪一版、来自哪一册、对应哪一页。网站希望逐步建立能够回到原谱的阅读和查证路径。",
+        "en": "When tracing ancestral origins or checking a name, the result alone is not enough: the edition, volume and source page matter. The website aims to build a path from discovery back to the original evidence."
+      }
+    ],
+    "mission_detail": {
+      "zh": "让族谱保存有据、查阅方便、代际传承更容易，同时尊重原始资料及个人隐私。",
+      "en": "Make family records traceable, accessible and easier to pass between generations while respecting original sources and personal privacy."
+    },
+    "use_cases": [
+      {
+        "zh": "知道祖籍地区但不清楚谱名时，可从主站目录开始，查找可能相关的馆藏及地区站。",
+        "en": "Start with the main catalog when an ancestral region is known but the genealogy title is not."
+      },
+      {
+        "zh": "读到某个房支或人物记录后，可结合原书影印、目录和新版资料核对，而不是仅凭同姓推断亲缘。",
+        "en": "Compare a branch or individual record with original images, indexes and later editions instead of inferring kinship from a shared surname."
+      }
+    ],
+    "approach": {
+      "zh": "资料按仓库容量和类型分别存储，收藏系列复用目录生成、阅读器和分页等程序。地区站保留独立数据结构和原谱映射，使用稳定地址组织资料。",
+      "en": "Material is stored by capacity and archive type. Collection sites reuse catalog generation, readers and pagination; regional archives keep their own data structures and source-page mappings with stable addresses."
+    },
+    "direction_detail": {
+      "zh": "继续整理馆藏来源、年代、卷册和扫描页序，改善主站索引与跨站查找；对新增人物资料做好出处核对与发布权利审查，不擅自修改原谱。",
+      "en": "Continue improving source metadata, dates, volumes, scan order and cross-site discovery. Check provenance and publication permissions for new personal records rather than silently changing original genealogies."
+    }
   },
   {
     "slug": "opendtv",
@@ -123,8 +211,8 @@
       "en": "Make quality videos and television content easier to discover."
     },
     "background": {
-      "zh": "视频资源分散在官方频道、电视平台及各类内容网站。OpenDTV 按主题整理官方资源和观看说明，帮助用户找到合适的内容，而不是自建视频流或替代版权方。",
-      "en": "Video resources are spread across official channels, television services and content websites. OpenDTV organizes official sources and viewing guidance instead of operating its own streaming service."
+      "zh": "互联网上的电视、纪录片、影视预告和专题视频来自不同发布者，用户常在多个平台之间查找节目。OpenDTV 希望建立一个中文的内容发现入口，把值得关注的官方资源和观看方式有条理地呈现出来。",
+      "en": "Television, documentaries, trailers and specialist videos are spread across different publishers. OpenDTV aims to provide a Chinese-language discovery portal that organizes noteworthy official resources and explains where to watch them."
     },
     "audience": {
       "zh": "希望发现纪录片、全球风光、科技视频、电视直播及影视平台的中文用户。",
@@ -133,15 +221,27 @@
     "features": [
       {
         "zh": "精选视频、科技及纪录片、世界风光等主题",
-        "en": "Curated videos, science, documentaries and scenery"
+        "en": "Curated videos, science, documentaries and scenery",
+        "detail": {
+          "zh": "从风光、科技、自然、工业和人文等角度组织视频，帮助观众按兴趣发现新内容。",
+          "en": "Organizes videos across landscapes, science, nature, industry and culture for interest-led discovery."
+        }
       },
       {
         "zh": "官方直播入口、影视与视频平台导航",
-        "en": "Official live TV links and film/video platform directories"
+        "en": "Official live TV links and film/video platform directories",
+        "detail": {
+          "zh": "提供官网、官方频道、正版影视平台及预告入口，不自行播放未经许可的内容。",
+          "en": "Points to official channels, authorized film services and trailers without independently distributing unlicensed media."
+        }
       },
       {
         "zh": "观看指南、内容分类、搜索与官方嵌入",
-        "en": "Viewing guides, topics, search and official embeds"
+        "en": "Viewing guides, topics, search and official embeds",
+        "detail": {
+          "zh": "使用分类、搜索和专题说明减少查找成本；官方嵌入无法使用时可回到来源。",
+          "en": "Categories, search and guides reduce search effort, with the original source available when an official embed is unavailable."
+        }
       }
     ],
     "future": {
@@ -150,7 +250,39 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/opendtv.com/specification.md",
     "parent": null,
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "项目将视频、直播、影视、平台导航和观看指南分开组织。视频详情侧重说明内容背景、原始发布者及相关内容；直播和影视入口侧重引导用户到有权提供节目的官方平台。",
+        "en": "The project separates videos, live channels, films, platform directories and viewing guides. Video profiles explain their subject and original publisher, while live and film sections direct viewers to the authorized providers."
+      },
+      {
+        "zh": "它不是电视信号转播平台，也不自建盗版影视资源库。可以嵌入的内容使用官方播放器；不适合嵌入的内容提供原始来源，观看环境、广告、订阅和地区限制由原平台决定。",
+        "en": "It is not a television rebroadcast service or an unauthorized film library. Supported items use official players; other items link to their sources. Availability, advertising, subscriptions and regional restrictions remain under the original provider’s control."
+      }
+    ],
+    "mission_detail": {
+      "zh": "让优质视频和电视内容更容易被发现，并让观看入口与内容来源始终清楚。",
+      "en": "Make worthwhile video and television easier to discover while keeping the viewing destination and original source clear."
+    },
+    "use_cases": [
+      {
+        "zh": "想看自然纪录片或工程视频时，先按主题浏览内容简介，再选择官方影片。",
+        "en": "Browse nature documentaries or engineering videos by subject before choosing an official video."
+      },
+      {
+        "zh": "想寻找新闻直播或影视平台时，先查阅频道和观看指南，再前往相应官方服务。",
+        "en": "Use channel and viewing guides to find an official news livestream or film platform."
+      }
+    ],
+    "approach": {
+      "zh": "采用结构化内容记录和静态生成页面，记录原片、发布者、分类、状态及来源。通过统一详情模板管理介绍和相关内容，不储存或自行分发视频文件。",
+      "en": "Structured content records and static pages preserve the original title, publisher, category, status and source. Shared detail templates organize descriptions and related resources without storing or redistributing video files."
+    },
+    "direction_detail": {
+      "zh": "继续丰富有来源的主题内容，定期复核官方入口和嵌入可用性，明确归档和不可播放状态。优先保证出处清楚与合法访问，而不是增加来源不明的影片数量。",
+      "en": "Expand sourced subject coverage, periodically review official links and embed availability, and distinguish archived or unavailable items. Clear provenance and authorized access take priority over growing the number of unsourced videos."
+    }
   },
   {
     "slug": "openomg",
@@ -174,8 +306,8 @@
       "en": "Open the World. Say OMG! Explore the world with curiosity."
     },
     "background": {
-      "zh": "网络上有丰富的科学、自然与文化内容，但零散的趣闻不容易核实。OpenOMG 以独立知识分享平台的方式，组织真正值得了解的发现与故事。",
-      "en": "The web is rich in science, nature and culture, but scattered stories can be hard to verify. OpenOMG organizes discoveries and stories worth exploring."
+      "zh": "OpenOMG（惊奇世界）以好奇心为起点。自然界的现象、工程设计、科学发现和不同文化中的生活方式，都可以成为理解世界的窗口。项目希望把零散的惊奇内容转化为有背景、有解释、可继续查阅的知识。",
+      "en": "OpenOMG begins with curiosity. Natural phenomena, engineering designs, scientific discoveries and cultural practices can all become windows into the wider world. The project turns isolated curiosities into knowledge with context, explanation and room for further reading."
     },
     "audience": {
       "zh": "对科学科技、自然奇观、工业工程、人文及创意感兴趣的读者。",
@@ -184,15 +316,27 @@
     "features": [
       {
         "zh": "自然、科技、工程、创新和文化等主题文章",
-        "en": "Articles on nature, technology, engineering, innovation and culture"
+        "en": "Articles on nature, technology, engineering, innovation and culture",
+        "detail": {
+          "zh": "按主题组织较完整的中文文章，帮助读者从现象认识背景和原理。",
+          "en": "Groups substantial Chinese-language articles by subject to introduce context and underlying principles."
+        }
       },
       {
         "zh": "知识短文、纪录及精选官方视频",
-        "en": "Short facts, records and curated official videos"
+        "en": "Short facts, records and curated official videos",
+        "detail": {
+          "zh": "以短篇知识条目、纪录及官方视频补充长文，让不同阅读时间的用户都能探索。",
+          "en": "Complements longer articles with short facts, records and official videos suited to different reading sessions."
+        }
       },
       {
         "zh": "专题分类与静态搜索，便于发现相关内容",
-        "en": "Topic categories and static search for related discoveries"
+        "en": "Topic categories and static search for related discoveries",
+        "detail": {
+          "zh": "以关键词和同类推荐连接文章，带动进一步阅读与查证。",
+          "en": "Connects articles through keyword search and related recommendations for deeper exploration and verification."
+        }
       }
     ],
     "future": {
@@ -201,7 +345,39 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/openomg.com/specification.md",
     "parent": null,
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "内容设计不只是追求令人惊讶的瞬间，也强调为什么会这样、与什么知识有关、原始资料在哪里。文章、趣味知识、纪录和视频各有不同阅读形式，使读者既能快速发现有趣主题，也能进一步了解事实。",
+        "en": "The content is intended to do more than trigger surprise. It asks why something happens, how it connects to other knowledge and where the evidence is found. Articles, short facts, records and videos offer different ways to explore a subject."
+      },
+      {
+        "zh": "独立中文内容品牌既适合碎片时间阅读，也适合围绕某个主题持续探索。通过分类、相关内容和来源链接建立知识之间的联系，而不是依赖夸张标题或未经证实的传奇吸引点击。",
+        "en": "As an independent Chinese-language knowledge brand, it supports both brief reading sessions and deeper exploration. Categories, related material and references connect ideas without relying on exaggerated headlines or unverified legends."
+      }
+    ],
+    "mission_detail": {
+      "zh": "Open the World. Say OMG! 打开世界，发现惊奇，也了解惊奇背后的真实知识。",
+      "en": "Open the World. Say OMG! Discover surprising things and understand the real knowledge behind them."
+    },
+    "use_cases": [
+      {
+        "zh": "浏览一个科学现象后，可通过同类文章进一步了解技术原理及相关发现。",
+        "en": "Discover a scientific phenomenon and follow related articles to understand its principles or connected discoveries."
+      },
+      {
+        "zh": "对陌生文化或大型工程感兴趣时，可以先阅读主题介绍，再通过来源链接或官方视频继续探索。",
+        "en": "Read a topic introduction about a culture or major engineering project, then explore references or official videos."
+      }
+    ],
+    "approach": {
+      "zh": "以 Astro 静态内容集合组织 Markdown 文章、知识短文与纪录，区分发布与草稿状态，并以静态搜索和相关内容建立发现路径。",
+      "en": "Astro static content collections organize Markdown articles, short facts and records, distinguish published content from drafts, and enable discovery through search and related items."
+    },
+    "direction_detail": {
+      "zh": "扩充自然、科技、工程和文化等专题，优先核查事实来源、图片署名和许可；对于容易变化的纪录与发现，保留必要的核查与更新时间。",
+      "en": "Develop nature, science, engineering and culture topics with priority on source verification, image credits and permissions. Keep appropriate review and update dates for evolving records and discoveries."
+    }
   },
   {
     "slug": "hello-new-york",
@@ -225,8 +401,8 @@
       "en": "Help people arriving in New York understand the city and settle into daily life."
     },
     "background": {
-      "zh": "初到纽约常常面对交通、办证、住房及日常服务等陌生问题。Hello New York 围绕真实生活场景整理中文指南，并引导至官方资源及 OpenAA 具体服务。",
-      "en": "New arrivals face unfamiliar transport, paperwork, housing and everyday services. Hello New York organizes Chinese-language guidance around real situations and connects readers to official resources and relevant OpenAA services."
+      "zh": "纽约有密集的公共交通、众多公共机构和多元社区。对于新移民、留学生或第一次来纽约生活的人，了解当地办事方式往往比单纯知道某个网站名称更重要。Hello New York 将城市生活中的具体问题整理成中文指南。",
+      "en": "New York has extensive public transit, numerous public institutions and diverse neighborhoods. For newcomers, students and first-time residents, knowing how to approach a task can matter more than knowing a website name. Hello New York organizes these everyday questions into Chinese-language guides."
     },
     "audience": {
       "zh": "纽约居民、新移民、留学生、在纽约工作生活及计划访问纽约的华人。",
@@ -235,15 +411,27 @@
     "features": [
       {
         "zh": "实用指南：驾照、办事、社区生活、电话及工具",
-        "en": "Practical guides on driving, paperwork, community life, phones and tools"
+        "en": "Practical guides on driving, paperwork, community life, phones and tools",
+        "detail": {
+          "zh": "将证件、通信、社区等实际需求整理为可直接阅读的分类指南。",
+          "en": "Organizes documentation, communications and community needs into browsable topic guides."
+        }
       },
       {
         "zh": "纽约资讯摘要、初到纽约及城市探索",
-        "en": "New York news summaries, newcomer resources and city discovery"
+        "en": "New York news summaries, newcomer resources and city discovery",
+        "detail": {
+          "zh": "通过城市资讯与探索内容帮助新居民理解纽约的生活环境。",
+          "en": "Helps newcomers understand the city through local information and exploration topics."
+        }
       },
       {
         "zh": "具体服务入口与官方机构资源，避免复制业务数据库",
-        "en": "Direct links to services and official resources without duplicating business databases"
+        "en": "Direct links to services and official resources without duplicating business databases",
+        "detail": {
+          "zh": "把指南与官方来源、OpenAA 专项服务相连接，方便继续办理和查询。",
+          "en": "Connects guides with official sources and relevant OpenAA services for follow-up."
+        }
       }
     ],
     "future": {
@@ -252,7 +440,39 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/hellonewyork.org/specification.md",
     "parent": null,
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "内容从初到纽约、实用办事、社区生活、交通和城市探索等角度出发，既帮助长期居住的人查找生活信息，也让短期访客了解城市。指南尽量说明关键步骤、注意事项和官方资源，不把动态业务资料重复维护在本站。",
+        "en": "Topics range from arriving in New York and handling practical tasks to community life, transport and exploring the city. Guides are intended for both long-term residents and visitors, with key steps, considerations and official resources rather than copies of dynamic service databases."
+      },
+      {
+        "zh": "作为独立的纽约生活信息品牌，Hello New York 与 OpenAA 相互补充：前者负责解释纽约生活场景，后者提供社区发布、专项查询和工具等落地入口。",
+        "en": "Hello New York has its own city-focused identity and complements OpenAA: it explains local living situations, while OpenAA offers community listings, specialized lookups and utilities."
+      }
+    ],
+    "mission_detail": {
+      "zh": "让人在纽约遇到陌生问题时，能先找到清楚、实用、可以继续核实的中文说明。",
+      "en": "Give people a clear, practical Chinese-language starting point when they encounter unfamiliar questions in New York."
+    },
+    "use_cases": [
+      {
+        "zh": "初到纽约，可先查阅证件、电话和生活准备指南，再通过对应官方机构核实当前要求。",
+        "en": "New arrivals can read documentation, phone and preparation guides before checking current requirements with official agencies."
+      },
+      {
+        "zh": "计划城市探索时，可从纽约主题文章了解地点和出行背景，再查询实际地址及交通信息。",
+        "en": "For city exploration, use local articles to understand destinations and travel context before checking addresses and transit details."
+      }
+    ],
+    "approach": {
+      "zh": "采取静态内容与统一指南模板，组织主题、关键词、常见问题、来源和关联阅读；不设置账号与在线支付。",
+      "en": "Uses static content and shared guide templates to organize topics, keywords, FAQs, sources and related reading, without accounts or online payments."
+    },
+    "direction_detail": {
+      "zh": "持续完善纽约各类真实生活场景，核查官方办事入口、变化中的费用及规则，避免将外州政策混入纽约指南。",
+      "en": "Continue improving real New York scenarios, checking official service links and changing fees or rules, without mixing other states’ local policies into New York guides."
+    }
   },
   {
     "slug": "onegobuy",
@@ -276,8 +496,8 @@
       "en": "Make shopping easier by making product and retailer information more accessible."
     },
     "background": {
-      "zh": "中美购物网站种类繁多，常见需求分散在不同平台。OneGoBuy 将电商和品牌入口按消费场景组织起来，帮助用户快速决定到哪里查找商品。",
-      "en": "Shopping websites in the U.S. and China are numerous and fragmented. OneGoBuy organizes retailer and brand links around common shopping needs."
+      "zh": "购物之前，用户往往要先决定到哪里找商品：大型电商平台适合比较选择，品牌官网适合寻找特定产品，不同地区的平台又有不同的配送、退换货和支付规则。OneGoBuy 关注的是消费决策的第一步——找到合适的购物入口。",
+      "en": "Before shopping, people often need to decide where to look. Large marketplaces offer broad selection, brand sites focus on specific products, and platforms in different regions have different delivery, return and payment terms. OneGoBuy focuses on that first decision: finding a suitable shopping destination."
     },
     "audience": {
       "zh": "需要查找美国、中国电商及各类品牌购物入口的消费者。",
@@ -286,15 +506,27 @@
     "features": [
       {
         "zh": "美国及中国常用电商入口",
-        "en": "Common U.S. and Chinese online shopping platforms"
+        "en": "Common U.S. and Chinese online shopping platforms",
+        "detail": {
+          "zh": "按市场组织常见购物平台，帮助用户迅速找到熟悉或适合的消费入口。",
+          "en": "Groups familiar shopping destinations by market to help users locate relevant platforms."
+        }
       },
       {
         "zh": "服装、美妆、数码、家居等品牌分类",
-        "en": "Brand categories including apparel, beauty, electronics and home"
+        "en": "Brand categories including apparel, beauty, electronics and home",
+        "detail": {
+          "zh": "按照消费品类型组织品牌，减少在无关分类中查找的时间。",
+          "en": "Organizes brands by product type to reduce time spent searching unrelated categories."
+        }
       },
       {
         "zh": "购物需求提示与推荐入口；最终商品信息以商家为准",
-        "en": "Shopping prompts and recommendation entry points; retailers determine final product information"
+        "en": "Shopping prompts and recommendation entry points; retailers determine final product information",
+        "detail": {
+          "zh": "从购物目的出发提供进一步选择的线索，具体交易仍由商家完成。",
+          "en": "Offers starting points based on purchase needs; the transaction itself remains with the merchant."
+        }
       }
     ],
     "future": {
@@ -303,7 +535,39 @@
     },
     "source": "https://github.com/alititi-jackie/onegobuy-site",
     "parent": null,
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "网站将美国与中国常用购物平台和服装、美妆、电子产品、家居等品牌类别放在统一导航中。用户可以直接选择类别，也可以从购物需求出发寻找适合的入口，减少记忆多个网址和反复搜索的负担。",
+        "en": "The site brings commonly used U.S. and Chinese shopping platforms together with categories such as clothing, beauty, electronics and home goods. Users can choose a category or start with a shopping need, reducing the effort required to remember URLs or search repeatedly."
+      },
+      {
+        "zh": "OneGoBuy 的价值在于组织入口和辅助发现，而不是作为商品销售方或支付平台。库存、最终价格、配送、售后及购物政策由各商家负责；用户应在下单前自行确认。",
+        "en": "OneGoBuy organizes destinations and helps with discovery rather than acting as a seller or payment platform. Inventory, final prices, shipping, after-sales service and purchase terms belong to the individual merchants and should be checked before ordering."
+      }
+    ],
+    "mission_detail": {
+      "zh": "让购物从一个清晰入口开始，减少寻找平台的时间，使消费者能够更自主地比较和选择。",
+      "en": "Start shopping from a clear directory, reduce time spent finding platforms and support independent comparison and choice."
+    },
+    "use_cases": [
+      {
+        "zh": "购买服装或数码产品时，可先进入相应类别，选择常用电商或者品牌官网进一步比较。",
+        "en": "When shopping for clothing or electronics, start with its category and compare relevant marketplaces or brand sites."
+      },
+      {
+        "zh": "跨境购物时，可分别查看美国和中国的平台，再确认配送范围、税费和退货条件。",
+        "en": "For cross-border purchases, explore U.S. and Chinese platforms separately and check delivery, taxes and returns."
+      }
+    ],
+    "approach": {
+      "zh": "以轻量的网页导航和分类入口为主，保持商品交易与站外平台分离，不维护重复的动态商品库存。",
+      "en": "Uses lightweight web navigation and categorized destinations, keeping transactions on external platforms rather than maintaining a duplicate inventory."
+    },
+    "direction_detail": {
+      "zh": "继续完善类别、品牌入口和失效链接核查；以清楚的推荐依据改善需求导航，不承诺实时最低价格或未经证实的交易保障。",
+      "en": "Improve categories, brand destinations and link checks, and make recommendations easier to interpret without claiming real-time lowest prices or unverified purchase guarantees."
+    }
   },
   {
     "slug": "china-bsr",
@@ -327,8 +591,8 @@
       "en": "Share the spirit of public service and help more people understand volunteer rescue culture."
     },
     "background": {
-      "zh": "民间公益救援的故事、科普与训练资料值得被理解和记录。China BSR（中国蓝天视界）以独立信息平台的方式整理相关公开内容。",
-      "en": "Stories, education and training resources about volunteer rescue deserve to be understood and documented. China BSR organizes relevant public information as an independent website."
+      "zh": "民间公益救援的价值不仅体现在救援事件本身，也体现在志愿精神、日常训练、科学知识以及社会协作。中国蓝天视界希望通过整理公开内容，让更多人理解这些活动及其背后的长期投入。",
+      "en": "Volunteer rescue matters not only during incidents, but through volunteering, training, scientific knowledge and cooperation. China BSR organizes publicly available material to help readers understand these activities and the long-term effort behind them."
     },
     "audience": {
       "zh": "关心公益、民间救援及安全科普的公众。",
@@ -337,15 +601,27 @@
     "features": [
       {
         "zh": "民间救援发展与公益故事",
-        "en": "Volunteer rescue history and public-service stories"
+        "en": "Volunteer rescue history and public-service stories",
+        "detail": {
+          "zh": "通过历史及公益故事介绍民间救援的发展与志愿者价值。",
+          "en": "Introduces volunteer rescue history and the value of volunteering through documented stories."
+        }
       },
       {
         "zh": "新闻回顾、相关视频及科普文章",
-        "en": "News retrospectives, related videos and educational articles"
+        "en": "News retrospectives, related videos and educational articles",
+        "detail": {
+          "zh": "以公开新闻、视频及科普资料提供进一步阅读的入口。",
+          "en": "Offers further reading through public news, videos and educational material."
+        }
       },
       {
         "zh": "公开资料来源及非官方身份说明",
-        "en": "Public source information and a clear unofficial identity"
+        "en": "Public source information and a clear unofficial identity",
+        "detail": {
+          "zh": "保留原始来源，明确独立编辑身份及非紧急服务边界。",
+          "en": "Preserves original sources and clarifies its independent editorial role and non-emergency boundary."
+        }
       }
     ],
     "future": {
@@ -354,7 +630,39 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/chinabsr.org/specification.md",
     "parent": null,
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "项目以独立的信息整理和公益科普为定位，组织救援发展、资讯回顾、人物与公益故事、训练相关知识及视频。通过内容出处帮助读者了解背景，并区分不同地方组织的实际情况。",
+        "en": "The project is an independent information and public-education resource, organizing rescue history, news reviews, stories, training-related knowledge and videos. Sources help readers understand context and distinguish the circumstances of different local organizations."
+      },
+      {
+        "zh": "本站不代表蓝天救援队及任何官方组织，不提供紧急联络和现场调度。公开科普不能替代专业培训或当地紧急服务；发生紧急情况应联系当地官方应急服务。",
+        "en": "The website does not represent Blue Sky Rescue or any official organization and does not provide emergency dispatch or contact services. Public education does not replace professional training or local emergency responders; emergencies should be directed to official local services."
+      }
+    ],
+    "mission_detail": {
+      "zh": "记录公益救援精神，让相关公开知识得到更清楚、负责任的传播。",
+      "en": "Document the spirit of volunteer rescue and communicate public knowledge in a clear, responsible way."
+    },
+    "use_cases": [
+      {
+        "zh": "想了解民间救援的发展，可从资讯与故事中认识公益志愿活动的背景。",
+        "en": "Learn about volunteer rescue through news and stories that explain its context."
+      },
+      {
+        "zh": "对训练或救援知识感兴趣时，可浏览科普与公开视频，再向有资质的机构寻求正式培训。",
+        "en": "Explore educational content and public videos, then seek formal training from qualified organizations."
+      }
+    ],
+    "approach": {
+      "zh": "采用静态文章、新闻和视频目录，保留来源及图片署名；媒体内容通过原始发布平台呈现，而非自建视频流。",
+      "en": "Uses static article, news and video catalogs with source references and image credits; media is presented through its original publishing platform rather than a self-hosted stream."
+    },
+    "direction_detail": {
+      "zh": "持续整理有出处的公益资料、审查图片和视频的使用权限，避免未经证实的故事及把地方数据推断为全国事实。",
+      "en": "Continue compiling sourced public-interest material, reviewing image and video permissions, and avoiding unverified stories or national conclusions drawn from local figures."
+    }
   },
   {
     "slug": "go",
@@ -378,8 +686,8 @@
       "en": "Make finding useful information quicker and clearer."
     },
     "background": {
-      "zh": "搜索引擎擅长找全网资料，生活指南则帮助用户理解具体问题。Go 将两者放在简洁入口中，便于从搜索走向实际办事。",
-      "en": "Web search finds information broadly, while guides explain specific tasks. Go connects the two in one simple entry point."
+      "zh": "Go 搜索定位为每天上网的起点：用户不必先决定使用哪个搜索引擎，而可以直接输入网址、关键词或问题，选择合适的搜索入口。除了快速访问，它还将美国生活中常见的办事问题整理为可阅读的中文指南。",
+      "en": "Go is designed as a daily starting point for the web. People can enter an address, keyword or question and choose a search destination. In addition to quick access, it organizes common U.S. life questions into readable Chinese-language guides."
     },
     "audience": {
       "zh": "在美国查找中文生活资料或常用搜索入口的用户。",
@@ -388,15 +696,27 @@
     "features": [
       {
         "zh": "常用搜索引擎及 OpenAA 搜索入口",
-        "en": "Convenient search engine and OpenAA search links"
+        "en": "Convenient search engine and OpenAA search links",
+        "detail": {
+          "zh": "将 Google、Bing、百度及其他搜索入口集中于一个页面。",
+          "en": "Brings Google, Bing, Baidu and other search destinations together."
+        }
       },
       {
         "zh": "生活指南、中文地名及旅游攻略",
-        "en": "Life guides, Chinese place names and travel resources"
+        "en": "Life guides, Chinese place names and travel resources",
+        "detail": {
+          "zh": "用中文解释生活办事及旅行相关问题，并组织地名资料。",
+          "en": "Explains practical and travel questions in Chinese and organizes place-name information."
+        }
       },
       {
         "zh": "购物经验与具体服务关联入口",
-        "en": "Shopping tips and relevant service links"
+        "en": "Shopping tips and relevant service links",
+        "detail": {
+          "zh": "从指南连接相关工具、官方机构和具体服务页面。",
+          "en": "Connects guides to relevant tools, official agencies and services."
+        }
       }
     ],
     "future": {
@@ -405,7 +725,35 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/openaa/go.openaa.com/specification.md",
     "parent": "openaa",
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "与 Nav 的资源目录不同，Go 更关注从问题到答案的过程。生活指南、中文地名与旅游攻略帮助用户先理解背景，再前往官方资源或 OpenAA 专项服务。",
+        "en": "Unlike Nav’s resource directory, Go focuses on the path from question to answer. Practical guides, Chinese place names and travel articles explain context before linking to official resources or specialized OpenAA services."
+      }
+    ],
+    "mission_detail": {
+      "zh": "让日常搜索和生活信息查找少走弯路。",
+      "en": "Make everyday searches and practical information discovery more direct."
+    },
+    "use_cases": [
+      {
+        "zh": "输入一个网址或关键词，选择常用搜索引擎，快速进入目标页面。",
+        "en": "Enter a URL or keyword and choose a familiar search engine to reach the destination."
+      },
+      {
+        "zh": "遇到生活办事问题，可先阅读相关指南，了解下一步需要查询什么。",
+        "en": "For a practical life question, read a guide first to understand what to check next."
+      }
+    ],
+    "approach": {
+      "zh": "搜索入口与静态指南分开组织，指南采用结构化内容、来源、相关入口和稳定地址；搜索跳转不等于本站拥有独立的 AI 模型。",
+      "en": "Search destinations and static guides are organized separately. Guides use structured content, sources, related links and stable URLs; search redirection is not an independently operated AI model."
+    },
+    "direction_detail": {
+      "zh": "维持简洁首页，继续完善可核查的生活、旅游及地名内容，与 Nav 保持明确分工。",
+      "en": "Keep the homepage simple, expand verifiable life, travel and place-name resources, and preserve the distinction from Nav."
+    }
   },
   {
     "slug": "en",
@@ -429,8 +777,8 @@
       "en": "Bring practical English into everyday life."
     },
     "background": {
-      "zh": "初来美国时，租房、看病、工作或购物常需要用英语表达具体需求。EN 从生活场景出发组织词汇、句子和对话。",
-      "en": "Newcomers often need to express specific needs in housing, health visits, work or shopping. EN organizes words, phrases and dialogues around those situations."
+      "zh": "生活英语的困难往往不是认识单词本身，而是不知道在真实情况下如何开口。OpenAA EN 从工作、租房、购物、医院、银行、汽车等场景入手，将词汇、句子和完整对话放在同一个语境中。",
+      "en": "The challenge with everyday English is often not recognizing a word but knowing what to say in a real situation. EN starts with work, housing, shopping, medical visits, banking and driving, connecting vocabulary, phrases and complete dialogues."
     },
     "audience": {
       "zh": "在美国生活、工作或学习英语的中文学习者。",
@@ -439,15 +787,27 @@
     "features": [
       {
         "zh": "中英文词典及常用句子查询",
-        "en": "Bilingual vocabulary and useful phrases"
+        "en": "Bilingual vocabulary and useful phrases",
+        "detail": {
+          "zh": "按中英文词汇和常见表达查找释义与使用示例。",
+          "en": "Find definitions and examples through Chinese or English vocabulary and expressions."
+        }
       },
       {
         "zh": "生活情景、双语对话与学习指南",
-        "en": "Real-life scenarios, bilingual dialogues and study guides"
+        "en": "Real-life scenarios, bilingual dialogues and study guides",
+        "detail": {
+          "zh": "以真实生活任务为背景，组织重点句、完整对话和相关词汇。",
+          "en": "Organizes key phrases, dialogues and vocabulary around realistic everyday tasks."
+        }
       },
       {
         "zh": "浏览器朗读、慢速发音及本地收藏",
-        "en": "Browser pronunciation, slower playback and local bookmarks"
+        "en": "Browser pronunciation, slower playback and local bookmarks",
+        "detail": {
+          "zh": "通过正常或慢速朗读、收藏和近期记录支持自主复习。",
+          "en": "Supports independent review through regular or slower speech, favorites and recent history."
+        }
       }
     ],
     "future": {
@@ -456,7 +816,35 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/openaa/en.openaa.com/specification.md",
     "parent": "openaa",
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "用户可以从中文需求搜索适合的英文表达，也可以通过情景学习逐句理解对话。学习不以考试分数为目标，而是帮助用户逐步积累能够在日常生活中使用的表达。",
+        "en": "Learners can search from a Chinese-language need or work through a dialogue line by line. The goal is usable everyday expression rather than test scores."
+      }
+    ],
+    "mission_detail": {
+      "zh": "让学到的英语真正能在美国生活中用得上。",
+      "en": "Make the English people learn useful in everyday American life."
+    },
+    "use_cases": [
+      {
+        "zh": "准备请假、退货或预约时，查找相关句子，理解用法并练习朗读。",
+        "en": "Before asking for leave, returning a purchase or making an appointment, look up relevant phrases and practice saying them."
+      },
+      {
+        "zh": "按工作或生活类别阅读双语情景，对照自己的需要收藏常用词句。",
+        "en": "Study bilingual scenarios by work or life category and save expressions relevant to your needs."
+      }
+    ],
+    "approach": {
+      "zh": "以结构化双语学习资料生成词典、句子和情景页面；朗读使用浏览器语音能力，收藏和最近学习记录保存在本地浏览器。",
+      "en": "Structured bilingual material generates vocabulary, phrase and scenario pages. Speech uses browser capabilities; favorites and recent learning stay in the local browser."
+    },
+    "direction_detail": {
+      "zh": "继续补充自然表达和情景对话，校对释义与例句，改善搜索及朗读体验，不将机器朗读描述为真人口语评测。",
+      "en": "Add natural expressions and scenarios, review translations and examples, and improve search and speech without presenting synthesized audio as human pronunciation assessment."
+    }
   },
   {
     "slug": "nav",
@@ -480,8 +868,8 @@
       "en": "Make useful resources easier to find."
     },
     "background": {
-      "zh": "常用网站、商家门店、办事地址和应用入口很分散。Nav 以分类和搜索把它们整理为适合手机访问的目录。",
-      "en": "Websites, local businesses, government offices and apps are scattered. Nav organizes them into a searchable, mobile-friendly directory."
+      "zh": "OpenAA Nav 是面向美国华人的综合资源目录。它将日常使用的网站、应用商店入口、生活商家、景点和公共机构地址按类别整理，使用户无需记住大量名称和网址。",
+      "en": "Nav is a comprehensive resource directory for Chinese-speaking communities in America. It organizes everyday websites, app-store destinations, businesses, attractions and public agency addresses so users need not remember many names or URLs."
     },
     "audience": {
       "zh": "美国华人及需要寻找纽约周边实用资源的用户。",
@@ -490,15 +878,27 @@
     "features": [
       {
         "zh": "常用网站、APP、AI及消费服务入口",
-        "en": "Useful websites, apps, AI and consumer services"
+        "en": "Useful websites, apps, AI and consumer services",
+        "detail": {
+          "zh": "分类组织网站和应用入口，减少重复搜索并保留直接访问方式。",
+          "en": "Categorizes websites and apps while retaining direct access."
+        }
       },
       {
         "zh": "商家、景点、DMV、银行等地址导航",
-        "en": "Addresses for businesses, attractions, DMV offices and banks"
+        "en": "Addresses for businesses, attractions, DMV offices and banks",
+        "detail": {
+          "zh": "将生活地理资源与办事机构信息组织到统一地址目录。",
+          "en": "Brings local destinations and administrative resources into one address directory."
+        }
       },
       {
         "zh": "分类搜索、地区信息与地图跳转",
-        "en": "Category search, regional information and map links"
+        "en": "Category search, regional information and map links",
+        "detail": {
+          "zh": "支持以类别、关键词及地区查找资源，并连接外部地图。",
+          "en": "Supports category, keyword and regional discovery with links to external maps."
+        }
       }
     ],
     "future": {
@@ -507,7 +907,35 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/openaa/nav.openaa.com/specification.md",
     "parent": "openaa",
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "导航不仅是网址列表，还需要考虑中文名称、英文名称、别名以及地方服务的适用范围。现阶段以纽约资料为重点，网站与应用不强行按地区限制，地方地址明确标注地理范围。",
+        "en": "A directory must account for Chinese and English names, aliases and the coverage of local services. New York is the current regional focus, while general websites and apps are not artificially limited by geography and local addresses identify their area."
+      }
+    ],
+    "mission_detail": {
+      "zh": "让需要的网站、应用或地址能够一眼看懂、快速找到、直接访问。",
+      "en": "Make a needed website, app or address easy to recognize, find and access."
+    },
+    "use_cases": [
+      {
+        "zh": "查找常用购物网站、AI 工具或手机应用，按类别或名称搜索后直达对应入口。",
+        "en": "Find shopping sites, AI tools or mobile apps by category or name and open the appropriate destination."
+      },
+      {
+        "zh": "寻找纽约 DMV、银行或品牌门店时，通过地区与名称定位资源，再查看地图或官网。",
+        "en": "Find a New York DMV, bank or store using region and name, then open a map or official site."
+      }
+    ],
+    "approach": {
+      "zh": "以统一资源数据及分类搜索生成静态目录，应用入口按设备和手动选择切换商店；共享界面组件与独立导航资料分开维护。",
+      "en": "Shared directory data and categorized search generate a static resource catalog. App destinations follow device and manual store selection; shared interface components remain separate from directory data."
+    },
+    "direction_detail": {
+      "zh": "逐步核对地址、官网和应用链接，拓展其他地区资料，改善中文及组合搜索；不把目录扩展成重复的交易或文章平台。",
+      "en": "Review addresses, websites and app links, extend regional information and improve Chinese and combined searches without turning the directory into a duplicate commerce or article platform."
+    }
   },
   {
     "slug": "dmv",
@@ -531,8 +959,8 @@
       "en": "Make driving knowledge easier to learn and understand."
     },
     "background": {
-      "zh": "驾照笔试规则和材料因州而异，中文学习者也需要方便的练习入口。DMV 站提供独立的学习环境，并连接官方办事信息。",
-      "en": "Permit-test rules and documents vary by state, and Chinese-speaking learners need convenient practice. The DMV site offers an independent study resource and links to official information."
+      "zh": "美国各州驾照学习资料的要求并不完全相同，新移民还可能面对交通术语和考试语言的困难。OpenAA DMV 将分州题库、道路标志、学习说明与模拟模式组织在独立网站中，方便有计划地练习。",
+      "en": "Driving-test requirements differ across U.S. states, and newcomers may also face unfamiliar traffic vocabulary or test languages. OpenAA DMV organizes state-based question banks, road signs, learning guides and practice modes into a dedicated site."
     },
     "audience": {
       "zh": "准备美国驾照知识考试或希望复习道路交通知识的学习者。",
@@ -541,15 +969,27 @@
     "features": [
       {
         "zh": "已上线州的题库、逐题练习与模拟考试",
-        "en": "Question banks, practice and mock tests for available states"
+        "en": "Question banks, practice and mock tests for available states",
+        "detail": {
+          "zh": "分州组织练习、题库和模拟模式，帮助建立针对性的学习计划。",
+          "en": "Organizes study and mock tests by state to support focused preparation."
+        }
       },
       {
         "zh": "道路标志、错题复习与本地学习记录",
-        "en": "Road signs, wrong-answer review and local study records"
+        "en": "Road signs, wrong-answer review and local study records",
+        "detail": {
+          "zh": "通过标志专项、错题解析和本地学习记录复习薄弱知识。",
+          "en": "Supports weak-area review through signs, mistake explanations and local learning records."
+        }
       },
       {
         "zh": "选州、驾照及相关办事指南",
-        "en": "State selection and licensing guides"
+        "en": "State selection and licensing guides",
+        "detail": {
+          "zh": "提供办事指南和学习入口，将正式材料核实留给官方机构。",
+          "en": "Provides study and service guidance while directing official requirement verification to the agencies."
+        }
       }
     ],
     "future": {
@@ -558,7 +998,35 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/openaa/dmv.openaa.com/specification.md",
     "parent": "openaa",
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "项目区分学习、练习和模拟考试：先理解题意与规则，再通过作答反馈找到薄弱内容。不同州的出题与评分要求分别维护，不用一种模式代替所有地区。",
+        "en": "The product distinguishes study, practice and mock examinations: first understand a question and its rule, then identify weak areas through feedback. State-specific question and scoring configurations are maintained separately rather than replaced by one universal model."
+      }
+    ],
+    "mission_detail": {
+      "zh": "帮助中文学习者更系统地理解交通知识与驾照考试准备过程。",
+      "en": "Help Chinese-speaking learners understand road rules and prepare systematically for driving tests."
+    },
+    "use_cases": [
+      {
+        "zh": "先选择准备考试的州，阅读学习说明，再按主题练习相关题目。",
+        "en": "Choose the state where you plan to take a test, read its guidance and practice relevant topics."
+      },
+      {
+        "zh": "完成模拟后查看解析和错题，针对不熟悉的标志与规则继续复习。",
+        "en": "Review explanations and mistakes after a mock test, then revisit unfamiliar signs and rules."
+      }
+    ],
+    "approach": {
+      "zh": "按州维护题目、语言、考试配置与学习记录；纽约采用单独的题库及组卷规则。学习进度主要保存在浏览器，不设跨设备账号同步。",
+      "en": "Question banks, languages, exam configurations and study records are maintained by state, with separate New York question and selection rules. Progress is primarily stored in the browser without account-based cross-device synchronization."
+    },
+    "direction_detail": {
+      "zh": "持续对照州官方资料，核查题目、翻译及考试模式。练习结果不是正式成绩，也不能保证通过；实际驾照要求以所在州官方说明为准。",
+      "en": "Continue comparing questions, translations and practice modes against official state sources. Practice scores are not official results and do not guarantee passing; consult the relevant state agency for requirements."
+    }
   },
   {
     "slug": "tools",
@@ -582,8 +1050,8 @@
       "en": "Make common everyday tasks easier to solve."
     },
     "background": {
-      "zh": "面对工资、单位换算、证件材料等真实需求，用户往往只需要一个操作清晰的工具。Tools 以美国生活场景为重点，避免复杂注册流程。",
-      "en": "For wages, conversions or paperwork, people often just need a straightforward tool. Tools focuses on U.S. daily life without complex registration."
+      "zh": "OpenAA Tools 针对美国生活中频繁出现的小问题，例如时间、单位、工资计算、证件材料及日常开支。许多任务只需要输入简单资料、理解结果，不需要安装大型应用或建立复杂账号。",
+      "en": "Tools focuses on recurring small tasks in U.S. life, such as time, conversions, wage calculations, documentation and expenses. Many tasks need only a few inputs and a clear result rather than a large app or complex account."
     },
     "audience": {
       "zh": "在美国生活及工作、需要中文计算或办事辅助的人。",
@@ -592,15 +1060,27 @@
     "features": [
       {
         "zh": "美国生活、日常计算及单位转换",
-        "en": "U.S. life utilities, everyday calculators and unit conversions"
+        "en": "U.S. life utilities, everyday calculators and unit conversions",
+        "detail": {
+          "zh": "覆盖时间、日常计算、单位和美国生活常用信息。",
+          "en": "Covers time, everyday calculations, conversions and common U.S. life information."
+        }
       },
       {
         "zh": "DMV 与证件辅助、汽车出行工具",
-        "en": "DMV/document assistance and vehicle tools"
+        "en": "DMV/document assistance and vehicle tools",
+        "detail": {
+          "zh": "辅助整理 DMV 证件材料和汽车相关的实际需求。",
+          "en": "Helps organize DMV documentation and practical vehicle-related questions."
+        }
       },
       {
         "zh": "工资理财计算及工具配套指南",
-        "en": "Wage/finance calculators and supporting guides"
+        "en": "Wage/finance calculators and supporting guides",
+        "detail": {
+          "zh": "提供工资、日常财务计算及相关说明，帮助理解输入和估算结果。",
+          "en": "Offers wage and everyday financial calculations with guidance for interpreting inputs and estimates."
+        }
       }
     ],
     "future": {
@@ -609,7 +1089,35 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/openaa/tools.openaa.com/specification.md",
     "parent": "openaa",
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "工具库与使用指南相互补充，让用户知道一个工具适合什么情况、输入是什么、结果如何理解。美国生活专用工具以 Tools 为主，图片、媒体、文件和通用数据转换等由 Box 补充。",
+        "en": "Utilities and their guides complement each other by explaining suitable use, inputs and interpretation. U.S.-specific tools belong primarily in Tools, while Box complements it with general-purpose media, file and data utilities."
+      }
+    ],
+    "mission_detail": {
+      "zh": "用清楚的界面和可理解的结果解决日常小问题。",
+      "en": "Solve everyday small problems with clear interfaces and understandable results."
+    },
+    "use_cases": [
+      {
+        "zh": "在工作和消费场景中，使用时间、时薪、单位或费用计算器理解数量关系。",
+        "en": "Use time, hourly wage, unit or cost calculators to understand quantities in work and spending situations."
+      },
+      {
+        "zh": "准备证件时，可利用材料检查类工具初步整理信息，再到官方机构核实要求。",
+        "en": "Use documentation checklists to organize information before checking official requirements."
+      }
+    ],
+    "approach": {
+      "zh": "工具通过统一注册表生成入口和相关推荐，具体计算或操作采用独立模块；部分外部数据查询需要联网。",
+      "en": "A shared tool registry generates destinations and related suggestions, while separate modules perform individual operations. Some external data queries need a network connection."
+    },
+    "direction_detail": {
+      "zh": "完善计算口径、边界输入、结果解释和手机端体验；税务、理财及证件工具只作为辅助估算或准备，不代替专业或官方判断。",
+      "en": "Improve calculation rules, edge cases, explanations and mobile usability. Tax, financial and documentation tools support estimation or preparation rather than professional or official decisions."
+    }
   },
   {
     "slug": "box",
@@ -633,8 +1141,8 @@
       "en": "Make everyday digital tasks simpler."
     },
     "background": {
-      "zh": "用户经常需要转换格式、处理图片或整理文本，而不必安装大型软件。Box 基于开源 OmniTools（MIT）并维护 OpenAA 品牌及网站体验，保留上游授权。",
-      "en": "People often need to convert files, edit images or organize text without large desktop software. Box builds on open-source OmniTools (MIT), retains its attribution and maintains the OpenAA experience."
+      "zh": "Box 百宝箱的核心是通用数字任务：把图片改成合适的格式、处理 PDF、整理重复文本或转换简单数据。这些工作在学习、办公和开发中经常遇到，但不一定值得为每一种需求安装独立软件。",
+      "en": "Box centers on general digital tasks such as converting images, handling PDFs, organizing repeated text or transforming simple data. These occur frequently in study, office work and development, but do not always justify installing separate software."
     },
     "audience": {
       "zh": "需要浏览器通用数字处理工具的用户，不限于美国生活场景。",
@@ -643,15 +1151,27 @@
     "features": [
       {
         "zh": "图片编辑、PDF 处理及格式转换",
-        "en": "Image editing, PDF processing and format conversion"
+        "en": "Image editing, PDF processing and format conversion",
+        "detail": {
+          "zh": "处理常用图片与 PDF 工作，包括调整、转换及拆分合并等。",
+          "en": "Handles common image and PDF tasks, including resizing, conversion, splitting and merging."
+        }
       },
       {
         "zh": "音视频、文本、列表及结构化数据处理",
-        "en": "Media, text, lists and structured data tools"
+        "en": "Media, text, lists and structured data tools",
+        "detail": {
+          "zh": "提供媒体、文本及数据类工具，覆盖普通使用者与开发者的不同需求。",
+          "en": "Provides media, text and data utilities for both general users and developers."
+        }
       },
       {
         "zh": "多语言界面与分类工具入口；部分功能依赖网络资源",
-        "en": "Multilingual categories; some features depend on network resources"
+        "en": "Multilingual categories; some features depend on network resources",
+        "detail": {
+          "zh": "按用途、类别和语言组织工具，帮助快速定位所需操作。",
+          "en": "Organizes utilities by purpose, category and language for quicker discovery."
+        }
       }
     ],
     "future": {
@@ -660,7 +1180,35 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/openaa/box.openaa.com/specification.md",
     "parent": "openaa",
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "它与 OpenAA Tools 的美国生活定位有所区别，面向更广泛的通用工具需求。用户可按文件类型和操作目的查找工具，在同一入口完成常见处理。",
+        "en": "Its purpose differs from the U.S. life focus of OpenAA Tools. It supports a broader range of general utilities that users can discover by file type or desired operation."
+      }
+    ],
+    "mission_detail": {
+      "zh": "把常用的数字处理能力集中在一个方便查找的工具箱中。",
+      "en": "Bring common digital processing capabilities into one easy-to-search toolbox."
+    },
+    "use_cases": [
+      {
+        "zh": "准备上传图片时，可尝试格式转换、尺寸调整或压缩，并核对处理结果。",
+        "en": "Before uploading an image, try converting, resizing or compressing it and check the output."
+      },
+      {
+        "zh": "处理表格、文本或结构化数据时，可使用去重、格式整理和转换工具减少重复手工操作。",
+        "en": "For tables, text or structured data, use deduplication, formatting and conversion tools to reduce repetitive manual work."
+      }
+    ],
+    "approach": {
+      "zh": "基于 MIT 许可的 OmniTools 构建，保留上游许可，利用 React、Vite 与浏览器端处理能力。部分工具可能加载外部模型、资源或嵌入服务。",
+      "en": "Built on MIT-licensed OmniTools with upstream licensing retained, using React, Vite and browser-side processing. Some utilities may load external models, resources or embedded services."
+    },
+    "direction_detail": {
+      "zh": "持续改善格式兼容、性能、出错提示和隐私说明。涉及敏感文件时，应先了解所选工具的处理方式，不承诺所有功能完全本地或离线。",
+      "en": "Improve format compatibility, performance, error messages and privacy descriptions. For sensitive files, understand the selected tool’s processing model; not every feature is guaranteed to be fully local or offline."
+    }
   },
   {
     "slug": "number",
@@ -684,8 +1232,8 @@
       "en": "Make memorable phone numbers easier to discover and understand."
     },
     "background": {
-      "zh": "号码的记忆性、区号和转网条件是选号时常关注的问题。Number 将号码展示与说明集中起来，方便用户在联系前了解选择。",
-      "en": "Memorability, area codes and porting conditions matter when choosing a number. Number brings listings and guidance together."
+      "zh": "在选择美国电话号码时，有些用户更重视尾号是否容易记住、数字排列是否整齐，以及区号是否符合自己的需要。OpenAA Number 将这些号码线索分类展示，让用户不必逐个查看无关的号码。",
+      "en": "When selecting a U.S. phone number, some people value memorable endings, repeating digits or a preferred area code. OpenAA Number groups such options so users can browse without inspecting unrelated numbers individually."
     },
     "audience": {
       "zh": "关注纽约常用区号及全美精品好记号码的用户。",
@@ -694,15 +1242,27 @@
     "features": [
       {
         "zh": "纽约三连号、四连号及其他精选号码分类",
-        "en": "New York triple/quad repetitions and other selected numbers"
+        "en": "New York triple/quad repetitions and other selected numbers",
+        "detail": {
+          "zh": "按照重复数字和记忆特点将号码分类，方便比较。",
+          "en": "Groups numbers by repeating digits and memorable patterns for easier comparison."
+        }
       },
       {
         "zh": "号码搜索、联系方式及选号指南",
-        "en": "Number search, inquiry contact and selection guides"
+        "en": "Number search, inquiry contact and selection guides",
+        "detail": {
+          "zh": "通过数字及分类查找，展示号码相关咨询入口。",
+          "en": "Supports digit and category searches with consultation destinations."
+        }
       },
       {
         "zh": "购买须知及转网相关说明；实际库存和价格需咨询",
-        "en": "Purchase and porting information; confirm actual availability and pricing"
+        "en": "Purchase and porting information; confirm actual availability and pricing",
+        "detail": {
+          "zh": "提供购买前需核对的信息，实际号码与条件以咨询确认为准。",
+          "en": "Explains what to confirm before purchase; actual availability and terms require consultation."
+        }
       }
     ],
     "future": {
@@ -711,7 +1271,35 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/openaa/number.openaa.com/specification.md",
     "parent": "openaa",
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "网站专注于号码资料展示、查询和购买前沟通。号码本身与运营商套餐不同，是否可售、转入哪个运营商以及最终价格需要联系确认。",
+        "en": "The site focuses on number listings, search and pre-purchase communication. A number is distinct from a carrier plan; availability, transfer compatibility and final price require confirmation."
+      }
+    ],
+    "mission_detail": {
+      "zh": "让特色号码的挑选更直观，购买前了解必要信息。",
+      "en": "Make memorable number selection straightforward and help users understand what to confirm before buying."
+    },
+    "use_cases": [
+      {
+        "zh": "按三连号、四连号及其他精选号码浏览，或搜索自己偏好的数字。",
+        "en": "Browse triple, quadruple and other selected numbers or search for preferred digits."
+      },
+      {
+        "zh": "找到感兴趣的号码后查看对应咨询方式，确认实际可售状态和转网条件。",
+        "en": "After finding an interesting number, use the consultation details to confirm availability and transfer requirements."
+      }
+    ],
+    "approach": {
+      "zh": "以静态号码数据、统一号码卡片及分类搜索组织展示；不提供在线下单、付款或自动转网功能。",
+      "en": "Static number data, shared listing cards and categorized search organize the display; online ordering, payment and automated number transfer are not provided."
+    },
+    "direction_detail": {
+      "zh": "保持号码及联系信息准确、清楚区分展示与实际库存；维护选号须知，不提供未经确认的运营商保证。",
+      "en": "Keep number and contact information accurate, distinguish listings from live inventory, and maintain selection guidance without unconfirmed carrier guarantees."
+    }
   },
   {
     "slug": "domains",
@@ -735,8 +1323,8 @@
       "en": "Present digital brand assets with long-term potential clearly."
     },
     "background": {
-      "zh": "域名可承载独立数字品牌，而不只是一个网址。域名馆将不同名称和潜在应用方向整理为可浏览的资料。",
-      "en": "A domain can support a distinct digital brand, not just a URL. The gallery organizes names and their possible uses into browsable profiles."
+      "zh": "域名是用户在互联网上识别一个品牌的重要入口，也可能为新的数字产品保留发展空间。OpenAA 域名馆把不同用途、风格和发展方向的域名组织为独立展示资料。",
+      "en": "A domain is an important way to recognize an online brand and can leave room for a future digital product. OpenAA Domains organizes names with different styles, purposes and development directions into a browsable portfolio."
     },
     "audience": {
       "zh": "关注数字品牌、命名及域名资产的访问者。",
@@ -745,15 +1333,27 @@
     "features": [
       {
         "zh": "域名目录及独立介绍页面",
-        "en": "Domain directory and individual profiles"
+        "en": "Domain directory and individual profiles",
+        "detail": {
+          "zh": "为域名提供清楚的目录和独立介绍，便于逐个了解。",
+          "en": "Provides a clear directory and individual profiles for discovery."
+        }
       },
       {
         "zh": "品牌用途与应用方向展示",
-        "en": "Possible brand uses and application directions"
+        "en": "Possible brand uses and application directions",
+        "detail": {
+          "zh": "按名称特点展示可能的品牌用途，不保证商业结果。",
+          "en": "Describes possible uses based on each name’s character without promising business outcomes."
+        }
       },
       {
         "zh": "电子邮件咨询；在用品牌不等于可出售",
-        "en": "Email inquiries; active brands are not automatically for sale"
+        "en": "Email inquiries; active brands are not automatically for sale",
+        "detail": {
+          "zh": "以邮件交流合作或咨询，实际条件由双方确认。",
+          "en": "Uses email for collaboration or inquiries, with actual terms confirmed by the parties."
+        }
       }
     ],
     "future": {
@@ -762,7 +1362,35 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-domains",
     "parent": "openaa",
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "展示包含在用品牌和有待探索的品牌构想。每个域名可以有自己的介绍与应用设想，但构想不代表产品已经开发或域名一定出售；例如 OpenAA.com 是品牌展示而非出售对象。",
+        "en": "The portfolio includes active brands and ideas for future use. Each name can have its own introduction and potential applications, but a concept does not imply a launched product or a domain for sale. OpenAA.com, for example, is a brand showcase rather than a sales listing."
+      }
+    ],
+    "mission_detail": {
+      "zh": "重视域名背后的长期品牌价值，而不仅仅是名称本身。",
+      "en": "Value the long-term brand potential behind a domain, not just the name itself."
+    },
+    "use_cases": [
+      {
+        "zh": "浏览不同名称，了解可能适用的生活、工具、旅行或其他数字产品方向。",
+        "en": "Browse names and consider possible uses in lifestyle, utilities, travel or other digital products."
+      },
+      {
+        "zh": "对于可能涉及合作的域名，通过公开邮箱联系，先确认名称实际状态。",
+        "en": "For a potential collaboration, use the public email to confirm the domain’s actual status first."
+      }
+    ],
+    "approach": {
+      "zh": "以静态目录和独立详情页组织品牌介绍，使用电子邮件承接咨询，不设置即时交易系统或公开价格。",
+      "en": "A static directory and detail pages present brand descriptions, with email for inquiries rather than instant transactions or publicly listed prices."
+    },
+    "direction_detail": {
+      "zh": "持续核对域名用途、状态和说明，避免把潜在品牌描述误当成已经实现的服务。",
+      "en": "Review domain uses, status and descriptions so that potential brand ideas are not mistaken for operational services."
+    }
   },
   {
     "slug": "feng-enping",
@@ -786,8 +1414,8 @@
       "en": "Make Enping family history traceable and accessible."
     },
     "background": {
-      "zh": "地区家谱包含原书、不同房支和增修资料，需要对原谱与后续整理版本保持清楚区分。恩平站承担地区资料的数字化查阅。",
-      "en": "Regional genealogies contain originals, branches and later revisions. The Enping site distinguishes these sources in a dedicated reading archive."
+      "zh": "恩平冯氏族谱是整个冯氏族谱项目中的地区资料站，重点保存 1995 年重修版原谱和各村庄后续增修资料。与只提供影印阅读的收藏站相比，地区站更重视目录、村庄、房支和人物之间的对应关系。",
+      "en": "Enping Feng Genealogy is the regional documentation site in the broader project, focusing on the 1995 revised genealogy and subsequent village additions. Unlike facsimile-only collections, it emphasizes the relationships between indexes, villages, branches and people."
     },
     "audience": {
       "zh": "恩平冯氏宗亲、地方文化及家族历史研究者。",
@@ -796,15 +1424,27 @@
     "features": [
       {
         "zh": "1995 年重修版原谱影印与卷册查阅",
-        "en": "Facsimiles and volume access for the 1995 revised genealogy"
+        "en": "Facsimiles and volume access for the 1995 revised genealogy",
+        "detail": {
+          "zh": "提供重修原书的目录与影印阅读，保留原始记录。",
+          "en": "Provides the revised book’s index and facsimile reading while preserving original records."
+        }
       },
       {
         "zh": "地区、村庄、房支及新版人物资料检索",
-        "en": "Indexes for villages, branches and newer person records"
+        "en": "Indexes for villages, branches and newer person records",
+        "detail": {
+          "zh": "按村庄、房支和新版人物资料组织地区检索。",
+          "en": "Organizes regional discovery by village, branch and newer personal records."
+        }
       },
       {
         "zh": "在线原谱阅读及相关资料入口",
-        "en": "Online facsimile reading and related resources"
+        "en": "Online facsimile reading and related resources",
+        "detail": {
+          "zh": "以在线翻阅、页码和相关档案入口连接资料。",
+          "en": "Connects material through online reading, page navigation and archive links."
+        }
       }
     ],
     "future": {
@@ -813,7 +1453,35 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/fengshizupu/enping.fengshizupu.com/specification.md",
     "parent": "fengshizupu",
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "原书目录与扫描图建立对应关系；新版档案则根据原谱出处组织人物资料及关系。不同版本保留各自来源和阅读地址，不将后期整理结果直接覆盖旧版记录。",
+        "en": "The original table of contents maps to scanned images; newer archives organize people and relationships around their source pages. Editions retain their own provenance and reading addresses rather than replacing older records with later transcriptions."
+      }
+    ],
+    "mission_detail": {
+      "zh": "让恩平宗亲能够沿着资料出处了解村庄、房支与家族历史。",
+      "en": "Help Enping family members explore villages, branches and family history through traceable records."
+    },
+    "use_cases": [
+      {
+        "zh": "知道村庄或房支名称时，先进入目录，再查阅对应原书扫描页。",
+        "en": "Start with a village or branch name in the index, then read its source pages."
+      },
+      {
+        "zh": "阅读新版档案时，结合姓名、谱页及原记录核对人物资料。",
+        "en": "When reading newer archives, compare names and source pages with the original records."
+      }
+    ],
+    "approach": {
+      "zh": "采用静态生成、原谱页码映射与新版结构化档案，区分印刷页码和扫描序号；资料保留版本及来源。",
+      "en": "Uses static generation, source-page mappings and structured newer archives, distinguishing printed page numbers from scan order and preserving editions and provenance."
+    },
+    "direction_detail": {
+      "zh": "继续完善目录与原谱对应、增修档案的出处及纠错流程，并在发布前审查在世人物隐私。",
+      "en": "Improve index-to-source mapping, provenance and corrections for new editions, with privacy review before releasing living people’s information."
+    }
   },
   {
     "slug": "feng-zp1",
@@ -837,8 +1505,8 @@
       "en": "Preserve historic genealogies in a traceable digital collection."
     },
     "background": {
-      "zh": "早期收藏资料通过独立资料仓库组织，便于控制存储容量和维护。三个收藏站共用阅读与目录规范，主站承担统一入口，不重复建设五个品牌。",
-      "en": "This collection organizes part 1 of the archive in a separate repository for storage and maintenance. All collections share reading conventions and a single main brand."
+      "zh": "冯氏族谱收藏第一站属于同一个冯氏族谱品牌，并非独立的族谱组织。馆藏原书的影印资料体积较大，因此按书目和仓库容量分区，既方便维护，也为后续扩展保留空间。第一站是收藏系列的起始资料分区，提供按书目浏览的初始入口。",
+      "en": "The first Feng Genealogy collection is part of one brand, not a separate genealogical organization. Large facsimile archives are partitioned by catalog and repository capacity to support maintenance and future growth. The first partition is the starting collection catalog and provides an initial route into the archive."
     },
     "audience": {
       "zh": "需要查找冯氏历史族谱原本的宗亲及研究者。",
@@ -847,15 +1515,27 @@
     "features": [
       {
         "zh": "按地区、书名、年代等查找本站书目",
-        "en": "Find catalog entries by region, title and period"
+        "en": "Find catalog entries by region, title and period",
+        "detail": {
+          "zh": "利用书目元数据检索本分区资料，不把书目查询宣称为原谱全文搜索。",
+          "en": "Uses bibliographic metadata for local discovery without claiming full-text search of the scanned books."
+        }
       },
       {
         "zh": "各册影印按原页顺序阅读、跳页和放大",
-        "en": "Read scanned volumes in page order, jump pages and zoom"
+        "en": "Read scanned volumes in page order, jump pages and zoom",
+        "detail": {
+          "zh": "支持逐册阅读与页序导航，帮助读者查对原始影像。",
+          "en": "Supports volume-based reading and page navigation for reference to original scans."
+        }
       },
       {
         "zh": "馆藏来源、卷册及已提供的下载入口",
-        "en": "Collection provenance, volume information and available downloads"
+        "en": "Collection provenance, volume information and available downloads",
+        "detail": {
+          "zh": "提供书目来源以及实际可用的下载入口，保留馆藏记录。",
+          "en": "Provides bibliographic provenance and available downloads while preserving collection records."
+        }
       }
     ],
     "future": {
@@ -864,7 +1544,35 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/fengshizupu/zp1.fengshizupu.com/specification.md",
     "parent": "fengshizupu",
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "收藏型网站主要承担原谱保存及阅读，不将影印本直接等同于经过校对的全文数据库。用户从书目进入具体册卷，通过扫描影像核对原书内容，也可以在提供下载的情况下进一步查阅。",
+        "en": "Collection sites preserve and present facsimiles rather than treating scans as a verified full-text database. Readers enter a volume from its catalog, consult the source images and use downloads where provided."
+      }
+    ],
+    "mission_detail": {
+      "zh": "以清楚的目录、来源和阅读方式保存能够查证的家族文献。",
+      "en": "Preserve verifiable family documents through clear catalogs, provenance and reading tools."
+    },
+    "use_cases": [
+      {
+        "zh": "知道谱名或地区时，可搜索本站书目，判断相关册卷是否收录。",
+        "en": "Search the catalog by title or region to see whether a relevant volume is included."
+      },
+      {
+        "zh": "查阅具体记录时，使用原谱扫描、连看或单页模式，结合书目来源记录核实。",
+        "en": "When checking a record, use source scans, continuous or single-page reading and bibliographic provenance."
+      }
+    ],
+    "approach": {
+      "zh": "与其他收藏分区共用静态目录生成和阅读器程序，书目、扫描图及下载资源分别维护；扫描序号不一定等于原印页码。",
+      "en": "Shares static catalog generation and reader code with the other partitions while keeping catalog data, scans and downloads separate. Scan order may differ from printed page numbers."
+    },
+    "direction_detail": {
+      "zh": "继续核查书目、年代、馆藏来源和发布权限，保持公共阅读组件同步；需要扩大容量时优先增加资料分区而不是重新开发。",
+      "en": "Continue checking catalog entries, dates, provenance and publication permissions, keeping shared reading components aligned and adding partitions when capacity requires rather than rebuilding the software."
+    }
   },
   {
     "slug": "feng-zp2",
@@ -888,8 +1596,8 @@
       "en": "Preserve historic genealogies in a traceable digital collection."
     },
     "background": {
-      "zh": "扩充馆藏资料通过独立资料仓库组织，便于控制存储容量和维护。三个收藏站共用阅读与目录规范，主站承担统一入口，不重复建设五个品牌。",
-      "en": "This collection organizes part 2 of the archive in a separate repository for storage and maintenance. All collections share reading conventions and a single main brand."
+      "zh": "冯氏族谱收藏第二站属于同一个冯氏族谱品牌，并非独立的族谱组织。馆藏原书的影印资料体积较大，因此按书目和仓库容量分区，既方便维护，也为后续扩展保留空间。第二站承接扩充的馆藏书目，独立维护本站的地区、年代及卷册资料，并与前后收藏分区互通。",
+      "en": "The second Feng Genealogy collection is part of one brand, not a separate genealogical organization. Large facsimile archives are partitioned by catalog and repository capacity to support maintenance and future growth. The second partition accommodates additional catalog entries, maintaining its own regional, date and volume metadata and connecting neighboring partitions."
     },
     "audience": {
       "zh": "需要查找冯氏历史族谱原本的宗亲及研究者。",
@@ -898,15 +1606,27 @@
     "features": [
       {
         "zh": "按地区、书名、年代等查找本站书目",
-        "en": "Find catalog entries by region, title and period"
+        "en": "Find catalog entries by region, title and period",
+        "detail": {
+          "zh": "利用书目元数据检索本分区资料，不把书目查询宣称为原谱全文搜索。",
+          "en": "Uses bibliographic metadata for local discovery without claiming full-text search of the scanned books."
+        }
       },
       {
         "zh": "各册影印按原页顺序阅读、跳页和放大",
-        "en": "Read scanned volumes in page order, jump pages and zoom"
+        "en": "Read scanned volumes in page order, jump pages and zoom",
+        "detail": {
+          "zh": "支持逐册阅读与页序导航，帮助读者查对原始影像。",
+          "en": "Supports volume-based reading and page navigation for reference to original scans."
+        }
       },
       {
         "zh": "馆藏来源、卷册及已提供的下载入口",
-        "en": "Collection provenance, volume information and available downloads"
+        "en": "Collection provenance, volume information and available downloads",
+        "detail": {
+          "zh": "提供书目来源以及实际可用的下载入口，保留馆藏记录。",
+          "en": "Provides bibliographic provenance and available downloads while preserving collection records."
+        }
       }
     ],
     "future": {
@@ -915,7 +1635,35 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/fengshizupu/zp2.fengshizupu.com/specification.md",
     "parent": "fengshizupu",
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "收藏型网站主要承担原谱保存及阅读，不将影印本直接等同于经过校对的全文数据库。用户从书目进入具体册卷，通过扫描影像核对原书内容，也可以在提供下载的情况下进一步查阅。",
+        "en": "Collection sites preserve and present facsimiles rather than treating scans as a verified full-text database. Readers enter a volume from its catalog, consult the source images and use downloads where provided."
+      }
+    ],
+    "mission_detail": {
+      "zh": "以清楚的目录、来源和阅读方式保存能够查证的家族文献。",
+      "en": "Preserve verifiable family documents through clear catalogs, provenance and reading tools."
+    },
+    "use_cases": [
+      {
+        "zh": "知道谱名或地区时，可搜索本站书目，判断相关册卷是否收录。",
+        "en": "Search the catalog by title or region to see whether a relevant volume is included."
+      },
+      {
+        "zh": "查阅具体记录时，使用原谱扫描、连看或单页模式，结合书目来源记录核实。",
+        "en": "When checking a record, use source scans, continuous or single-page reading and bibliographic provenance."
+      }
+    ],
+    "approach": {
+      "zh": "与其他收藏分区共用静态目录生成和阅读器程序，书目、扫描图及下载资源分别维护；扫描序号不一定等于原印页码。",
+      "en": "Shares static catalog generation and reader code with the other partitions while keeping catalog data, scans and downloads separate. Scan order may differ from printed page numbers."
+    },
+    "direction_detail": {
+      "zh": "继续核查书目、年代、馆藏来源和发布权限，保持公共阅读组件同步；需要扩大容量时优先增加资料分区而不是重新开发。",
+      "en": "Continue checking catalog entries, dates, provenance and publication permissions, keeping shared reading components aligned and adding partitions when capacity requires rather than rebuilding the software."
+    }
   },
   {
     "slug": "feng-zp3",
@@ -939,8 +1687,8 @@
       "en": "Preserve historic genealogies in a traceable digital collection."
     },
     "background": {
-      "zh": "后续扩展收藏资料通过独立资料仓库组织，便于控制存储容量和维护。三个收藏站共用阅读与目录规范，主站承担统一入口，不重复建设五个品牌。",
-      "en": "This collection organizes part 3 of the archive in a separate repository for storage and maintenance. All collections share reading conventions and a single main brand."
+      "zh": "冯氏族谱收藏第三站属于同一个冯氏族谱品牌，并非独立的族谱组织。馆藏原书的影印资料体积较大，因此按书目和仓库容量分区，既方便维护，也为后续扩展保留空间。第三站为后续扩展的收藏分区，将新增馆藏分别组织为书目与卷册，不改变其他分区的既有资料地址。",
+      "en": "The third Feng Genealogy collection is part of one brand, not a separate genealogical organization. Large facsimile archives are partitioned by catalog and repository capacity to support maintenance and future growth. The third partition provides room for later collection growth, organizing additional titles and volumes without changing existing addresses in other partitions."
     },
     "audience": {
       "zh": "需要查找冯氏历史族谱原本的宗亲及研究者。",
@@ -949,15 +1697,27 @@
     "features": [
       {
         "zh": "按地区、书名、年代等查找本站书目",
-        "en": "Find catalog entries by region, title and period"
+        "en": "Find catalog entries by region, title and period",
+        "detail": {
+          "zh": "利用书目元数据检索本分区资料，不把书目查询宣称为原谱全文搜索。",
+          "en": "Uses bibliographic metadata for local discovery without claiming full-text search of the scanned books."
+        }
       },
       {
         "zh": "各册影印按原页顺序阅读、跳页和放大",
-        "en": "Read scanned volumes in page order, jump pages and zoom"
+        "en": "Read scanned volumes in page order, jump pages and zoom",
+        "detail": {
+          "zh": "支持逐册阅读与页序导航，帮助读者查对原始影像。",
+          "en": "Supports volume-based reading and page navigation for reference to original scans."
+        }
       },
       {
         "zh": "馆藏来源、卷册及已提供的下载入口",
-        "en": "Collection provenance, volume information and available downloads"
+        "en": "Collection provenance, volume information and available downloads",
+        "detail": {
+          "zh": "提供书目来源以及实际可用的下载入口，保留馆藏记录。",
+          "en": "Provides bibliographic provenance and available downloads while preserving collection records."
+        }
       }
     ],
     "future": {
@@ -966,6 +1726,34 @@
     },
     "source": "https://github.com/alititi-jackie/openaa-dev/blob/main/fengshizupu/zp3.fengshizupu.com/specification.md",
     "parent": "fengshizupu",
-    "featured": false
+    "featured": false,
+    "overview_paragraphs": [
+      {
+        "zh": "收藏型网站主要承担原谱保存及阅读，不将影印本直接等同于经过校对的全文数据库。用户从书目进入具体册卷，通过扫描影像核对原书内容，也可以在提供下载的情况下进一步查阅。",
+        "en": "Collection sites preserve and present facsimiles rather than treating scans as a verified full-text database. Readers enter a volume from its catalog, consult the source images and use downloads where provided."
+      }
+    ],
+    "mission_detail": {
+      "zh": "以清楚的目录、来源和阅读方式保存能够查证的家族文献。",
+      "en": "Preserve verifiable family documents through clear catalogs, provenance and reading tools."
+    },
+    "use_cases": [
+      {
+        "zh": "知道谱名或地区时，可搜索本站书目，判断相关册卷是否收录。",
+        "en": "Search the catalog by title or region to see whether a relevant volume is included."
+      },
+      {
+        "zh": "查阅具体记录时，使用原谱扫描、连看或单页模式，结合书目来源记录核实。",
+        "en": "When checking a record, use source scans, continuous or single-page reading and bibliographic provenance."
+      }
+    ],
+    "approach": {
+      "zh": "与其他收藏分区共用静态目录生成和阅读器程序，书目、扫描图及下载资源分别维护；扫描序号不一定等于原印页码。",
+      "en": "Shares static catalog generation and reader code with the other partitions while keeping catalog data, scans and downloads separate. Scan order may differ from printed page numbers."
+    },
+    "direction_detail": {
+      "zh": "继续核查书目、年代、馆藏来源和发布权限，保持公共阅读组件同步；需要扩大容量时优先增加资料分区而不是重新开发。",
+      "en": "Continue checking catalog entries, dates, provenance and publication permissions, keeping shared reading components aligned and adding partitions when capacity requires rather than rebuilding the software."
+    }
   }
 ]

@@ -21,12 +21,12 @@ try:
         for width,height in [(320,800),(390,844),(768,1024),(1280,900),(1440,900)]:
             page=browser.new_page(viewport={"width":width,"height":height},device_scale_factor=1,reduced_motion="reduce")
             errors=[];page.on("pageerror",lambda err: errors.append(str(err)))
-            for route,label in [("/","zh"),("/en/","en"),("/privacy/","privacy-zh"),("/en/privacy/","privacy-en"),("/not-a-page/","404")]:
+            for route,label in [("/","zh"),("/en/","en"),("/privacy/","privacy-zh"),("/en/privacy/","privacy-en"),("/not-a-page/","404"),("/domain/","domains-zh"),("/en/domain/","domains-en"),("/domain/jozl.html","domain-jozl"),("/domain/openaa.html","domain-openaa"),("/domain/18hub-vip.html","domain-18hub")]:
                 response=page.goto(base+route);assert response.status==(404 if label=="404" else 200)
                 assert page.locator("h1").is_visible()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(width,route,"overflow")
                 assert page.locator("nav").is_visible()
-                for a in page.locator("nav a").all():
+                for a in page.locator("nav a:visible").all():
                     box=a.bounding_box();assert box and box["x"]>=0 and box["x"]+box["width"]<=width+1,(width,route,"nav")
                 if label in ("zh","en"):
                     assert page.locator(".project").count()==4
@@ -36,10 +36,19 @@ try:
                     page.locator("nav .lang").click();assert page.locator("html").get_attribute("lang")==("en" if label=="zh" else "zh-CN")
                     page.goto(base+route)
                     assert page.locator(".email").get_attribute("href")=="mailto:323748@gmail.com"
+                if label.startswith("domains-"):
+                    assert page.locator(".catalog-card:visible").count()==23
+                    page.locator("#domain-search").fill("openaa")
+                    assert 0<page.locator(".catalog-card:visible").count()<23
+                    page.locator("#domain-search").fill("")
+                    page.locator("[data-filter=shopping]").click()
+                    assert 0<page.locator(".catalog-card:visible").count()<23
+                    page.locator("[data-filter=all]").click()
+                    assert page.locator(".catalog-card:visible").count()==23
                 page.screenshot(path=str(results/f"{label}-{width}.png"),full_page=True)
             assert not errors,errors
             page.close()
         browser.close()
-    print("PASS: Chromium 5 viewport widths × 5 pages, navigation, language switch, overflow, 404, email and screenshots")
+    print("PASS: Chromium 5 viewport widths × 10 pages, navigation, language switch, overflow, 404, email and screenshots")
 finally:
     server.shutdown()

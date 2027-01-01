@@ -24,7 +24,7 @@ ASSET_DOMAINS = [
     ("meihuaren.com", "meihuaren", "华人生活品牌", "Chinese community brand"),
     ("elale.com", "elale", "简约生活品牌", "Lifestyle brand"),
     ("helloku.com", "helloku", "数字产品品牌", "Digital product brand"),
-    ("seekroam.com", "seekroam", "旅行与探索品牌", "Travel and discovery brand"),
+    ("yigoto.com", "yigoto", "导航与探索品牌", "Navigation and discovery brand"),
 ]
 DOMAIN_GALLERY = "https://domains.openaa.com/"
 DIRECTIONS = [

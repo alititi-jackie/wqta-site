@@ -71,9 +71,9 @@ def check(root, preview=False):
     ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls={x.text for x in ET.parse(root/"sitemap.xml").findall("s:url/s:loc",ns)}
     assert urls=={DOMAIN+"/",DOMAIN+"/en/",DOMAIN+"/privacy/",DOMAIN+"/en/privacy/",DOMAIN+"/domain/",DOMAIN+"/en/domain/"}|{DOMAIN+"/domain/"+d["slug"]+".html" for d in DATA}|{DOMAIN+"/"+route for route in new_routes}
-    assert len(DATA)==23 and len({d["slug"] for d in DATA})==23
+    assert len(DATA)==22 and len({d["slug"] for d in DATA})==22 and sum(len(d["name"].split(" / ")) for d in DATA)==31
     for path in ("domain/index.html","en/domain/index.html"):
-        doc=HTML((root/path).read_text()); assert len([a for t,a in doc.tags if t=="article" and a.get("class")=="catalog-card"])==23
+        doc=HTML((root/path).read_text()); assert len([a for t,a in doc.tags if t=="article" and a.get("class")=="catalog-card"])==len(DATA)
     assert ("Disallow: /" in (root/"robots.txt").read_text())==preview
 
 vendor=ROOT/"src/vendor/openaa-ui"
@@ -107,4 +107,4 @@ with TemporaryDirectory() as temp:
         assert cname.decode("utf-8").strip()==urlsplit(DOMAIN).hostname,"Unexpected Pages custom domain"
     assert generated==committed,"Run python build.py and commit generated docs/"
     pre=Path(temp)/"preview";build(pre,True);check(pre,True)
-print("PASS: all 72 pages including 38 bilingual project profiles, 4 about/history pages and 23 legacy domain detail pages, local links/anchors, language, SEO, privacy, assets, sitemap, preview noindex, reproducible build")
+print("PASS: all 71 pages including 38 bilingual project profiles, 4 about/history pages and 22 legacy domain detail pages, local links/anchors, language, SEO, privacy, assets, sitemap, preview noindex, reproducible build")

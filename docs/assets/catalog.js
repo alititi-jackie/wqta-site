@@ -27,23 +27,3 @@ if (controls) {
   search.addEventListener('input', apply);
   apply();
 }
-document.querySelectorAll('[data-copy]').forEach(button => {
-  if (!navigator.clipboard) { button.hidden = true; return; }
-  button.addEventListener('click', async () => {
-    const original = button.textContent;
-    try { await navigator.clipboard.writeText(button.dataset.copy); button.textContent = document.documentElement.lang === 'en' ? 'Copied' : '已复制'; }
-    catch { button.textContent = document.documentElement.lang === 'en' ? 'Copy failed' : '复制失败'; }
-    setTimeout(() => { button.textContent = original; }, 1600);
-  });
-});
-const share = document.querySelector('[data-share]');
-if (share && (navigator.share || navigator.clipboard)) {
-  share.hidden = false;
-  share.addEventListener('click', async () => {
-    const status = document.querySelector('.copy-status');
-    try {
-      if (navigator.share) await navigator.share({title: document.title, url: location.href});
-      else { await navigator.clipboard.writeText(location.href); status.textContent = '链接已复制'; }
-    } catch (err) { if (err.name !== 'AbortError') status.textContent = '分享失败，请手动复制链接。'; }
-  });
-}

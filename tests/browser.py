@@ -8,7 +8,7 @@ from threading import Thread
 import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from src.content import OPENAA_SITES, PROJECTS, ASSET_DOMAINS, DOMAIN_GALLERY
+from src.content import OPENAA_SITES, PROJECTS, ASSET_DOMAINS, ALL_PROJECTS, OPENAA_SLUGS, project_route
 results=ROOT/"test-results";results.mkdir(exist_ok=True)
 class Handler(SimpleHTTPRequestHandler):
     def send_error(self, code, message=None, explain=None):
@@ -25,7 +25,7 @@ try:
         for width,height in [(320,800),(390,844),(768,1024),(1280,900),(1440,900)]:
             page=browser.new_page(viewport={"width":width,"height":height},device_scale_factor=1,reduced_motion="reduce")
             errors=[];page.on("pageerror",lambda err: errors.append(str(err)))
-            for route,label in [("/","zh"),("/en/","en"),("/privacy/","privacy-zh"),("/en/privacy/","privacy-en"),("/not-a-page/","404"),("/domain/","domains-zh"),("/en/domain/","domains-en"),("/domain/jozl.html","domain-jozl"),("/domain/openaa.html","domain-openaa"),("/domain/18hub-vip.html","domain-18hub")]:
+            for route,label in [("/","zh"),("/en/","en"),("/privacy/","privacy-zh"),("/en/privacy/","privacy-en"),("/not-a-page/","404"),("/domain/","domains-zh"),("/en/domain/","domains-en"),("/domain/jozl.html","domain-jozl"),("/domain/openaa.html","domain-openaa"),("/domain/18hub-vip.html","domain-18hub"),("/projects/openaa/","project-openaa-zh"),("/en/projects/openaa/","project-openaa-en"),("/projects/fengshizupu/","project-feng"),("/en/projects/hello-new-york/","project-ny-en"),("/about/","about-zh"),("/en/about/","about-en"),("/history/","history-zh"),("/en/history/","history-en")]:
                 response=page.goto(base+route);assert response.status==(404 if label=="404" else 200)
                 assert page.locator("h1").is_visible()
                 year=page.evaluate("new Date().getFullYear()")
@@ -40,24 +40,28 @@ try:
                     for tile,project in zip(projects.all(),PROJECTS):
                         name=project.get("name_en",project["name"]) if label=="en" else project["name"]
                         assert tile.locator("h3").inner_text()==name
-                        assert tile.locator(".flagship-copy, .project-link").get_attribute("href")==project["url"]
+                        assert tile.locator(".flagship-copy, .project-link").get_attribute("href")=="projects/"+project["slug"]+"/"
                         box=tile.bounding_box()
                         assert box and box["x"]>=0 and box["x"]+box["width"]<=width+1
                     assert page.locator("#brands .domain").count()==len(ASSET_DOMAINS)
-                    assert page.locator("#brands a[href='"+DOMAIN_GALLERY+"']").is_visible()
+                    assert page.locator("#brands a[href='projects/domains/']").is_visible()
                     assert page.locator("#brands a[href='domain/']").is_visible()
                     columns=page.locator(".projects").evaluate("(el)=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
                     assert columns==(1 if width<=360 else 2 if width<=680 else 3)
                     family=page.locator(".family-link")
                     assert family.count()==len(OPENAA_SITES)==8
-                    for link,(zh,en,url) in zip(family.all(),OPENAA_SITES):
-                        assert link.is_visible() and link.get_attribute("href")==url
+                    for link,slug,(zh,en,url) in zip(family.all(),OPENAA_SLUGS,OPENAA_SITES):
+                        assert link.is_visible() and link.get_attribute("href")=="projects/"+slug+"/"
                         assert link.inner_text()==(zh if label=="zh" else en)
                         box=link.bounding_box()
                         assert box and box["height"]>=43 and box["x"]>=0 and box["x"]+box["width"]<=width+1
-                    # Intercept the external request to verify the tile really navigates independently.
-                    page.route("https://**/*",lambda r:r.fulfill(body="Destination",content_type="text/plain"))
+                    # Home -> local profile -> actual official website link.
                     family.nth(3).click()
+                    expected=base+"/"+project_route(OPENAA_SLUGS[3],label)
+                    assert page.url==expected
+                    assert page.locator(".official-link").first.get_attribute("href")==OPENAA_SITES[3][2]
+                    page.route("https://**/*",lambda r:r.fulfill(body="Destination",content_type="text/plain"))
+                    page.locator(".official-link").first.click()
                     assert page.url==OPENAA_SITES[3][2]
                     page.unroute("https://**/*")
                     page.goto(base+route)
@@ -77,6 +81,18 @@ try:
                     page.locator("[data-filter=all]").click()
                     assert page.locator(".catalog-card:visible").count()==23
                 page.screenshot(path=str(results/f"{label}-{width}.png"),full_page=True)
+            # Every project is checked on narrow mobile and desktop; representative pages have screenshots above.
+            if width in (320,1440):
+                for project in ALL_PROJECTS:
+                    for lang in ("zh","en"):
+                        route=project_route(project["slug"],lang)
+                        page.goto(base+"/"+route)
+                        assert page.locator("h1").inner_text()==project["name"][lang]
+                        assert page.locator(".official-link").first.get_attribute("href")==project["url"]
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(width,route)
+                        assert page.locator("[data-share]").is_visible()
+                        page.locator(".lang").click()
+                        assert page.url==base+"/"+project_route(project["slug"],"en" if lang=="zh" else "zh")
             assert not errors,errors
             page.close()
         page=browser.new_page(viewport={"width":320,"height":800})
@@ -85,6 +101,6 @@ try:
         assert page.locator(".footer-inner > span").inner_text()=="© 2030 WQTA.COM. All rights reserved."
         page.close()
         browser.close()
-    print("PASS: Chromium 5 viewport widths × 10 pages, navigation, language switch, overflow, 404, email and screenshots")
+    print("PASS: Chromium 5 viewport widths, all project profiles and representative pages, navigation, language switch, overflow, 404, email and screenshots")
 finally:
     server.shutdown()

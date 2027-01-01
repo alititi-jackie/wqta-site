@@ -1,0 +1,12 @@
+{
+  "repository": "alititi-jackie/openaa-ui",
+  "version": "0.26.1",
+  "commit": "745c197986885a72c1c40d6102735a4cfe2e1f47",
+  "sha256": {
+    "about.json": "ac230ec048e06847dceb42fa4b1c1f6a38adb477be4759fdaf7693173c3ad35f",
+    "sites.json": "26480ee47af6fcd2ed2da326c035792cce835c4d0234b8605dabcdebebf05271",
+    "feedback.css": "8246eb51ef0786776cb0f886707c564cf8d858157a3a7353d1b8313afa918ae6",
+    "toast.js": "2c873c4c62bbc641784402ff78e3b26264192a3b57a7025ebe914b997e5cfdf7",
+    "scripts/actions.js": "2165ee938e2d3874965112e66f29edab5e1ed5b3594ce92d6e09e3dfa1aae165"
+  }
+}

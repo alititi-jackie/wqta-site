@@ -50,3 +50,8 @@ python tests/browser.py
 ## OpenAA 家族入口
 - 首页旗舰卡片的独立入口名单来自 `alititi-jackie/openaa-ui/sites.json`，保持 8 站原顺序及中英文标签。在 `src/content.py` 一处维护静态快照；不在运行时加载 OpenAA 的 CSS/JS，也不修改 OpenAA 仓库。
 - 主站入口及每个子站链接独立可点击（无嵌套链接）。Domains 继续独立展示，遵循 OpenAA 家族菜单不列 Domains 的约定。
+
+## 精选项目与数字品牌资产
+- 首页按站长确认的顺序展示 OpenAA（旗舰）、冯氏族谱、OpenDTV、OpenOMG、Hello New York、OneGoBuy、China BSR。China BSR 明确为独立非官方公益信息平台；同一品牌的子站、历史备份及内部试用项目不单列。
+- 旗舰卡片继续保留 OpenAA 8 个家族菜单入口；NumberMobi 不重复做项目卡片，OpenAA Domains 移至域名资产区。六张独立项目卡片桌面三列、手机两列，360px 以下一列。
+- 域名资产区从已有完整目录精选四个非重复项目的域名，链接保留中文原详情，并提供全部域名和 OpenAA 域名馆双入口。中英文首页从一份数据生成，不改变任何旧页面、外部项目或 JOZL 跳转。

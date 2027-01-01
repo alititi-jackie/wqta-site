@@ -5,27 +5,20 @@ COPYRIGHT = (
     '<span>© <span id="copyright-year">2027</span> WQTA.COM. All rights reserved.</span>'
     '<script>document.getElementById("copyright-year").textContent=new Date().getFullYear();</script>'
 )
-# OpenAA UI sites.json is the authoritative public family-menu list.
-# Keep this build-time snapshot in its original order; no runtime cross-site dependency.
-OPENAA_SITES = [
-    ("OpenAA", "OpenAA", "https://openaa.com/"),
-    ("Go搜索", "Go Search", "https://go.openaa.com/"),
-    ("EN英语", "EN English", "https://en.openaa.com/"),
-    ("Nav导航", "Nav Directory", "https://nav.openaa.com/"),
-    ("DMV题库", "DMV Practice", "https://dmv.openaa.com/"),
-    ("Tools工具", "Tools", "https://tools.openaa.com/"),
-    ("Box百宝箱", "Box Toolbox", "https://box.openaa.com/"),
-    ("Number手机靓号", "Number", "https://number.openaa.com/"),
-]
-PROJECTS = [
-    dict(name="OpenAA", mark="OA", color="oaa", featured=True, category_zh="美国华人生活平台", category_en="Community platform", url="https://openaa.com/", zh="面向美国华人的生活服务与实用信息平台，涵盖求职、住房、生活导航和实用工具。", en="A practical community resource for Chinese Americans, covering jobs, housing, everyday information and useful tools."),
-    dict(name="冯氏族谱", name_en="Feng Genealogy", mark="冯", color="feng", category_zh="数字文化", category_en="Digital heritage", url="https://fengshizupu.com/", zh="各地冯氏族谱、数字化查阅与寻根资讯。", en="Digitized Feng family genealogies, regional archives and family history."),
-    dict(name="OpenDTV", mark="TV", color="tv", category_zh="视频与电视", category_en="Video & TV", url="https://opendtv.com/", zh="全球精选视频、电视直播入口及实用观看指南。", en="Curated global videos, TV links and practical viewing guides."),
-    dict(name="OpenOMG", mark="OMG", color="omg", category_zh="精彩发现", category_en="Discoveries", url="https://openomg.com/", zh="探索自然奇观、科技发现、人文与全球趣闻。", en="Discover remarkable nature, science, culture and stories from around the world."),
-    dict(name="Hello New York", mark="NY", color="ny", category_zh="城市生活", category_en="City life", url="https://hellonewyork.org/", zh="纽约生活指南、实用资讯与美国华人生活入口。", en="Practical New York guides and resources for Chinese Americans."),
-    dict(name="OneGoBuy", mark="OG", color="ogb", category_zh="购物导航", category_en="Shopping", url="https://onegobuy.com/", zh="中美电商、品牌与日常购物的一站式导航。", en="A one-stop directory for U.S. and Chinese shopping platforms and brands."),
-    dict(name="China BSR", mark="BSR", color="bsr", category_zh="公益科普", category_en="Public education", url="https://chinabsr.org/", zh="独立非官方公益信息平台，分享民间救援故事与救援文化。", en="An independent, unofficial public-interest site sharing rescue stories and awareness."),
-]
+# Project metadata and the versioned OpenAA roster are the single sources of truth.
+import json
+from pathlib import Path
+ROOT = Path(__file__).parent
+ALL_PROJECTS = json.loads((ROOT/"data/projects.json").read_text(encoding="utf-8"))
+BY_PROJECT = {p["slug"]: p for p in ALL_PROJECTS}
+ROSTER = json.loads((ROOT/"vendor/openaa-ui/sites.json").read_text(encoding="utf-8"))
+OPENAA_ABOUT = json.loads((ROOT/"vendor/openaa-ui/about.json").read_text(encoding="utf-8"))
+OPENAA_SITES = [(p["label"],p["labelEn"],p["url"]) for p in ROSTER]
+OPENAA_SLUGS = ["openaa" if p["id"]=="main" else p["id"] for p in ROSTER]
+PROJECTS = [dict(slug=p["slug"],name=p["name"]["zh"],name_en=p["name"]["en"],mark=p["mark"],color=p["color"],featured=p["featured"],
+    category_zh=p["category"]["zh"],category_en=p["category"]["en"],url=p["url"],zh=p["summary"]["zh"],en=p["summary"]["en"]) for p in ALL_PROJECTS if p["parent"] is None]
+def project_route(slug,lang="zh"):
+    return ("en/" if lang=="en" else "")+"projects/"+slug+"/"
 # A curated selection from the existing legacy catalog, not duplicate project links.
 ASSET_DOMAINS = [
     ("meihuaren.com", "meihuaren", "华人生活品牌", "Chinese community brand"),

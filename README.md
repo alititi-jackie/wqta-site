@@ -4,10 +4,10 @@
 独立数字产品与项目展示入口。与 JOZL、OpenAA 的仓库和部署完全独立。
 
 ## 开发
-- `src/content.py`：中英文字段、联系方式、项目统一配置。添加项目只需维护 PROJECTS。
+- `src/content.py`：中英文字段、联系方式、项目统一配置。项目简介及中英字段来自 `src/data/projects.json`，新增项目以该数据为唯一入口。
 - `src/style.css`：共用响应式样式；`src/*.svg`：品牌图形；`src/share.png`：社交分享图（1200×630）。
 - `build.py`：无第三方依赖的 Python 静态生成器。
-- `docs/`：生成后提交的静态网站，GitHub Pages 直接发布，无运行时 JS、数据库、登录、追踪脚本或付费依赖。
+- `docs/`：生成后提交的静态网站，GitHub Pages 直接发布，少量本地原生 JS，无数据库、登录、追踪脚本或付费依赖。
 
 ```sh
 python build.py
@@ -43,7 +43,7 @@ python tests/browser.py
 - 主站中英文同步重做品牌首屏、旗舰项目、开发方向及核心品牌，项目整张卡片可点击。移动端优先。
 - 读取 JOZL 仓库原始域名索引与 23 份独立详情（包含曾未在列表显示但仍在旧 sitemap 的 18Hub.vip）；将原介绍、应用方向、品牌建议、相关域名重新整理至 `src/legacy-domains.json`。旧域名名称作为资产本身保留，不再作为网站品牌。
 - `/domain/` 及所有 23 个 `/domain/*.html` 沿用原路径，使用 WQTA 共用样式与静态模板。`/en/domain/` 提供英文目录摘要，完整历史介绍保持原中文并明确链接语言。
-- 分类搜索、复制、分享仅在域名库使用小型原生 JS；首页仍无运行时 JS。原公开邮箱及域名咨询微信保留，站点不提供复杂表单。
+- 分类搜索、复制、分享仅在域名库使用小型原生 JS；首页仅使用版权年份脚本。原公开邮箱及域名咨询微信保留，站点不提供复杂表单。
 - 旧页面的出售、组合购买、价格及过户承诺改为中性的咨询文案，避免把过去的展示当作当前有效的出售承诺；正在使用的域名不列为确定可售。域名馆依然独立，WQTA 可作为旧路径承接入口。
 - WQTA 正式域名保持不变。日后 JOZL 迁移应保留路径（/ → WQTA /；/domain/ 与 /domain/*.html → WQTA 对应页面），核验后再处理 301。不修改 JOZL 仓库、DNS 或 OpenAA 系列。
 
@@ -55,3 +55,11 @@ python tests/browser.py
 - 首页按站长确认的顺序展示 OpenAA（旗舰）、冯氏族谱、OpenDTV、OpenOMG、Hello New York、OneGoBuy、China BSR。China BSR 明确为独立非官方公益信息平台；同一品牌的子站、历史备份及内部试用项目不单列。
 - 旗舰卡片继续保留 OpenAA 8 个家族菜单入口；NumberMobi 不重复做项目卡片，OpenAA Domains 移至域名资产区。六张独立项目卡片桌面三列、手机两列，360px 以下一列。
 - 域名资产区从已有完整目录精选四个非重复项目的域名，链接保留中文原详情，并提供全部域名和 OpenAA 域名馆双入口。中英文首页从一份数据生成，不改变任何旧页面、外部项目或 JOZL 跳转。
+
+## V3 — 独立 WQTA UI 与项目档案
+- `src/ui/layout.py` 集中页首、页脚、语言切换、相对链接、SEO、分享元数据；`components.py` 集中按钮、面包屑、标识与正文模块。所有 72 页共用同一文档外壳；WQTA 原有 1200px 版宽、Logo、蓝色令牌和版权格式保留。
+- `src/ui/tokens.css`、`src/style.css` 和 `src/ui/profile.css` 在构建时合成单份 CSS，无跨域样式依赖；项目详情与关于/历史模板分别位于 `src/templates/`。新增项目只填 `src/data/projects.json`，不手写 HTML。数据记录实际核查来源，内部档案 URL 不发布到项目页面。
+- 首页项目卡、OpenAA 八站入口均进入 WQTA 内部介绍页面；介绍页提供正式网站入口。19 个项目（7 主项目、8 OpenAA 关联项目含 Domains、4 族谱子站）各有双语独立路径。Domains 不添加到八站名单，Number 不重复作为主项目；族谱仍为一品牌多资料库。
+- 关于和发展历程独立中英页面，历史日期为可查证的档案及提交节点，不假定创立年份。旧 23 个中文域名介绍及路径完整保留，英文目录仍明确引导中文详情。未确认的项目状态、用户规模、商业承诺及内部项目不公开；项目截图不以模拟截图代替真实页面。
+- OpenAA UI 0.26.1 固定来源 `745c197986885a72c1c40d6102735a4cfe2e1f47`，仅复制使用的 actions、toast、feedback 样式及 about/sites 数据，原文件 SHA256 见 `src/vendor/openaa-ui/lock.json`。WQTA 适配文件独立维护，不引入 OpenAA 品牌外壳、反馈、主题、安装或 PWA，不对其仓库做任何写操作。
+- 生成：`python build.py`；结构及生产/预览一致性检查：`python tests/check.py`；浏览器检查：`python tests/browser.py`（320/390/768/1280/1440px，全部项目于 320 与 1440 验证，代表性页面截图通过 Actions artifact 下载）。

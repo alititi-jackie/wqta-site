@@ -1,4 +1,3 @@
-:root{color-scheme:light;--ink:#101828;--muted:#526075;--blue:#2563eb;--blue-dark:#1d4ed8;--line:#dce3ed;--paper:#fff;--soft:#f5f7fb;--dark:#101b35;--max:1200px}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
